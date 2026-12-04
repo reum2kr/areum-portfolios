@@ -51,15 +51,19 @@ header .stars{position:absolute;inset:0;background:radial-gradient(1.5px 1.5px a
 .twinkle i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:var(--o);box-shadow:0 0 6px rgba(255,240,200,.7);animation:tw var(--d) ease-in-out infinite}
 .twinkle i:nth-child(7n){background:#f4c46b;box-shadow:0 0 8px rgba(244,196,107,.8)}
 @keyframes tw{0%,100%{opacity:var(--o);transform:scale(1)}50%{opacity:.12;transform:scale(.6)}}
-.moon{position:absolute;right:7%;top:7%;width:clamp(110px,13vw,170px);aspect-ratio:1;animation:float 9s ease-in-out infinite;opacity:.95}
-.moon svg{width:100%;height:100%;display:block;overflow:visible}
-.moon .halo{transform-origin:100px 100px;animation:glow 6s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(2deg)}}
-@keyframes glow{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
-@media(max-width:600px){.moon{top:4%;right:2%;width:78px;opacity:.85}}
-@media(prefers-reduced-motion:reduce){.moon,.moon .halo{animation:none}}
-.shoot{position:absolute;left:18%;top:18%;width:120px;height:1.5px;background:linear-gradient(90deg,rgba(255,255,255,.9),transparent);transform:rotate(-18deg);opacity:0;animation:shoot 9s ease-out infinite 3s}
 @keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(-18deg)}2%{opacity:.9}8%{opacity:0;transform:translate(-220px,70px) rotate(-18deg)}100%{opacity:0}}
+.constel{position:absolute;right:5%;top:6%;width:clamp(170px,20vw,260px);aspect-ratio:26/24;pointer-events:none}
+.constel svg{width:100%;height:100%;display:block;overflow:visible}
+.constel .cl line{stroke:rgba(233,230,245,.32);stroke-width:1;stroke-dasharray:60;stroke-dashoffset:60;animation:draw 3.5s ease-out forwards .6s}
+.constel .st{fill:#fff;filter:drop-shadow(0 0 4px rgba(255,248,220,.9));animation:tw2 4.5s ease-in-out infinite}
+.constel .antares{fill:#ffb27a;filter:drop-shadow(0 0 7px rgba(255,150,90,.95))}
+.constel .cname{font:500 11px "Noto Sans KR",sans-serif;fill:rgba(244,196,107,.75);text-anchor:middle;letter-spacing:.08em;opacity:0;animation:fadein 1.2s ease forwards 3.4s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes tw2{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes fadein{to{opacity:1}}
+@media(max-width:600px){.constel{right:1%;top:1%;width:96px;opacity:.75}.constel .cname{display:none}}
+@media(prefers-reduced-motion:reduce){.constel .cl line{animation:none;stroke-dashoffset:0}.constel .st{animation:none}.constel .cname{animation:none;opacity:1}}
+.shoot{position:absolute;left:18%;top:18%;width:120px;height:1.5px;background:linear-gradient(90deg,rgba(255,255,255,.9),transparent);transform:rotate(-18deg);opacity:0;animation:shoot 9s ease-out infinite 3s}
 @media(prefers-reduced-motion:reduce){.twinkle i,.shoot{animation:none}.shoot{display:none}}
 header h1{font-size:clamp(36px,6.4vw,64px);margin:14px 0 24px}
 header h1 span{color:#f4c46b}
@@ -158,25 +162,10 @@ footer p{margin:0 0 8px}
 <header class="night">
   <div class="stars" aria-hidden="true"></div>
   <div class="twinkle" aria-hidden="true"><i style="left:33.4%;top:17.3%;--s:4px;--d:2.7s;--o:0.80;animation-delay:-0.6s"></i><i style="left:57.8%;top:84.1%;--s:2px;--d:2.6s;--o:0.59;animation-delay:-0.4s"></i><i style="left:11.5%;top:41.4%;--s:3px;--d:2.9s;--o:0.47;animation-delay:-3.8s"></i><i style="left:92.1%;top:54.8%;--s:3px;--d:2.7s;--o:0.47;animation-delay:-3.3s"></i><i style="left:15.5%;top:40.9%;--s:3px;--d:2.9s;--o:0.52;animation-delay:-4.9s"></i><i style="left:20.0%;top:55.2%;--s:4px;--d:3.2s;--o:0.40;animation-delay:-4.3s"></i><i style="left:56.1%;top:58.5%;--s:3px;--d:4.9s;--o:0.59;animation-delay:-1.9s"></i><i style="left:58.0%;top:43.9%;--s:2px;--d:3.4s;--o:0.45;animation-delay:-4.7s"></i><i style="left:10.7%;top:30.4%;--s:3px;--d:5.6s;--o:0.75;animation-delay:-1.7s"></i><i style="left:95.1%;top:14.4%;--s:3px;--d:3.1s;--o:0.54;animation-delay:-5.6s"></i><i style="left:42.6%;top:88.7%;--s:2px;--d:5.2s;--o:0.67;animation-delay:-5.3s"></i><i style="left:32.5%;top:65.2%;--s:3px;--d:4.2s;--o:0.79;animation-delay:-0.4s"></i><i style="left:11.8%;top:27.8%;--s:4px;--d:4.8s;--o:0.38;animation-delay:-4.2s"></i><i style="left:63.8%;top:91.4%;--s:3px;--d:3.5s;--o:0.56;animation-delay:-4.0s"></i><i style="left:5.1%;top:44.6%;--s:2px;--d:4.6s;--o:0.62;animation-delay:-1.3s"></i><i style="left:30.0%;top:69.0%;--s:3px;--d:3.9s;--o:0.83;animation-delay:-0.5s"></i><i style="left:45.2%;top:52.4%;--s:2px;--d:5.4s;--o:0.83;animation-delay:-1.7s"></i><i style="left:42.0%;top:35.6%;--s:3px;--d:5.9s;--o:0.43;animation-delay:-1.1s"></i><i style="left:24.8%;top:24.5%;--s:3px;--d:5.4s;--o:0.45;animation-delay:-1.7s"></i><i style="left:16.7%;top:51.0%;--s:3px;--d:4.5s;--o:0.87;animation-delay:-4.1s"></i><i style="left:51.5%;top:58.3%;--s:4px;--d:5.1s;--o:0.60;animation-delay:-5.2s"></i><i style="left:92.5%;top:63.9%;--s:3px;--d:3.9s;--o:0.57;animation-delay:-0.6s"></i><i style="left:62.6%;top:9.5%;--s:2px;--d:5.9s;--o:0.59;animation-delay:-0.7s"></i><i style="left:59.5%;top:13.0%;--s:3px;--d:3.0s;--o:0.41;animation-delay:-2.2s"></i><i style="left:5.4%;top:80.9%;--s:3px;--d:3.8s;--o:0.70;animation-delay:-5.7s"></i><i style="left:59.6%;top:45.7%;--s:2px;--d:5.5s;--o:0.90;animation-delay:-2.8s"></i><i style="left:48.5%;top:11.6%;--s:2px;--d:5.1s;--o:0.76;animation-delay:-2.9s"></i><i style="left:68.1%;top:49.4%;--s:2px;--d:5.8s;--o:0.64;animation-delay:-0.9s"></i><i style="left:54.1%;top:6.4%;--s:3px;--d:3.5s;--o:0.70;animation-delay:-0.5s"></i><i style="left:82.5%;top:49.6%;--s:2px;--d:3.7s;--o:0.47;animation-delay:-3.2s"></i><i style="left:50.3%;top:60.0%;--s:3px;--d:5.3s;--o:0.89;animation-delay:-5.1s"></i><i style="left:78.8%;top:76.0%;--s:4px;--d:5.3s;--o:0.46;animation-delay:-3.0s"></i><i style="left:71.7%;top:91.1%;--s:2px;--d:4.2s;--o:0.46;animation-delay:-3.6s"></i><i style="left:35.4%;top:75.2%;--s:4px;--d:6.0s;--o:0.88;animation-delay:-2.2s"></i><i style="left:23.7%;top:24.0%;--s:2px;--d:3.7s;--o:0.62;animation-delay:-5.9s"></i><i style="left:60.4%;top:4.2%;--s:4px;--d:3.7s;--o:0.70;animation-delay:-5.0s"></i><i style="left:14.3%;top:38.2%;--s:4px;--d:5.1s;--o:0.61;animation-delay:-1.1s"></i><i style="left:77.2%;top:33.3%;--s:4px;--d:3.9s;--o:0.57;animation-delay:-5.7s"></i><i style="left:71.1%;top:19.0%;--s:2px;--d:2.6s;--o:0.67;animation-delay:-2.8s"></i><i style="left:64.7%;top:57.8%;--s:3px;--d:5.9s;--o:0.71;animation-delay:-2.1s"></i><i style="left:54.6%;top:15.5%;--s:2px;--d:5.3s;--o:0.75;animation-delay:-0.6s"></i><i style="left:73.5%;top:16.3%;--s:2px;--d:5.4s;--o:0.47;animation-delay:-1.5s"></i><i style="left:30.5%;top:25.2%;--s:3px;--d:3.6s;--o:0.65;animation-delay:-5.0s"></i><i style="left:8.7%;top:69.1%;--s:3px;--d:4.8s;--o:0.80;animation-delay:-3.1s"></i><i style="left:80.8%;top:81.3%;--s:2px;--d:4.4s;--o:0.64;animation-delay:-0.1s"></i><i style="left:44.4%;top:20.1%;--s:2px;--d:5.2s;--o:0.43;animation-delay:-0.8s"></i></div>
-  <div class="moon" aria-hidden="true"><svg viewBox="0 0 200 200">
-    <defs>
-      <radialGradient id="mLit" cx="32%" cy="34%" r="75%"><stop offset="0" stop-color="#fffaf0"/><stop offset=".45" stop-color="#fbe7bd"/><stop offset=".85" stop-color="#e9bf72"/><stop offset="1" stop-color="#c8954a"/></radialGradient>
-      <radialGradient id="mDark" cx="60%" cy="40%" r="70%"><stop offset="0" stop-color="#3a4166"/><stop offset="1" stop-color="#232a4a"/></radialGradient>
-      <radialGradient id="mHalo" cx="50%" cy="50%" r="50%"><stop offset=".55" stop-color="rgba(255,228,170,.28)"/><stop offset="1" stop-color="rgba(255,228,170,0)"/></radialGradient>
-      <mask id="mCut"><rect width="200" height="200" fill="#fff"/><circle cx="128" cy="82" r="66" fill="#000"/></mask>
-      <filter id="mBlur"><feGaussianBlur stdDeviation="2.2"/></filter>
-      <clipPath id="mDisc"><circle cx="100" cy="100" r="62"/></clipPath>
-    </defs>
-    <circle class="halo" cx="100" cy="100" r="98" fill="url(#mHalo)"/>
-    <circle cx="100" cy="100" r="62" fill="url(#mDark)" opacity=".3"/><circle cx="100" cy="100" r="61" fill="none" stroke="#8d93b8" stroke-width="1" opacity=".18"/>
-    <g clip-path="url(#mDisc)">
-      <g mask="url(#mCut)">
-        <circle cx="100" cy="100" r="62" fill="url(#mLit)"/>
-        <g fill="#b9884a" opacity=".28"><circle cx="66" cy="92" r="9"/><circle cx="82" cy="132" r="6"/><circle cx="58" cy="122" r="4"/><circle cx="76" cy="66" r="5"/><circle cx="98" cy="150" r="4.5"/><circle cx="54" cy="104" r="2.6"/></g>
-        <g fill="#fff8e6" opacity=".35"><circle cx="64" cy="90" r="9" transform="translate(-1.5,-1.5)" opacity=".5"/></g>
-      </g>
-      <circle cx="128" cy="82" r="66" fill="none" stroke="#fbe7bd" stroke-width="5" opacity=".35" filter="url(#mBlur)" mask="url(#mCut)"/>
-    </g>
+  <div class="constel" aria-hidden="true"><svg viewBox="40 10 260 240">
+    <g class="cl"><line x1="262" y1="38" x2="268" y2="62"/><line x1="268" y1="62" x2="264" y2="86"/><line x1="264" y1="86" x2="256" y2="108"/><line x1="268" y1="62" x2="228" y2="74"/><line x1="228" y1="74" x2="206" y2="90"/><line x1="206" y1="90" x2="190" y2="106"/><line x1="190" y1="106" x2="178" y2="136"/><line x1="178" y1="136" x2="172" y2="166"/><line x1="172" y1="166" x2="162" y2="196"/><line x1="162" y1="196" x2="142" y2="216"/><line x1="142" y1="216" x2="112" y2="222"/><line x1="112" y1="222" x2="86" y2="208"/><line x1="86" y1="208" x2="80" y2="182"/><line x1="80" y1="182" x2="96" y2="166"/><line x1="96" y1="166" x2="108" y2="172"/></g>
+    <g><circle class="st" cx="262" cy="38" r="2.6" style="animation-delay:-0.0s"/><circle class="st" cx="268" cy="62" r="2.8" style="animation-delay:-0.7s"/><circle class="st" cx="264" cy="86" r="1.9" style="animation-delay:-1.4s"/><circle class="st" cx="256" cy="108" r="1.9" style="animation-delay:-2.1s"/><circle class="st" cx="228" cy="74" r="2.6" style="animation-delay:-2.8s"/><circle class="st antares" cx="206" cy="90" r="4.2" style="animation-delay:-3.5s"/><circle class="st" cx="190" cy="106" r="1.9" style="animation-delay:-4.2s"/><circle class="st" cx="178" cy="136" r="2.6" style="animation-delay:-4.9s"/><circle class="st" cx="172" cy="166" r="1.9" style="animation-delay:-0.6s"/><circle class="st" cx="162" cy="196" r="1.9" style="animation-delay:-1.3s"/><circle class="st" cx="142" cy="216" r="1.9" style="animation-delay:-2.0s"/><circle class="st" cx="112" cy="222" r="2.6" style="animation-delay:-2.7s"/><circle class="st" cx="86" cy="208" r="1.9" style="animation-delay:-3.4s"/><circle class="st" cx="80" cy="182" r="2.4" style="animation-delay:-4.1s"/><circle class="st" cx="96" cy="166" r="3.2" style="animation-delay:-4.8s"/><circle class="st" cx="108" cy="172" r="2.2" style="animation-delay:-0.5s"/></g>
+    <text x="214" y="246" class="cname">전갈자리 · 11월 10일</text>
   </svg></div>
   <div class="shoot" aria-hidden="true"></div>
   <div class="col" style="position:relative">
