@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>장아름 · 열아홉 번의 일터, 그리고 석 달</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a personal story told to a hiring team; warm, honest, quietly proud
+   IDEA the journey as one night turning into morning: each chapter is a little lighter than the last
+   PICTURE real diary lines from the ritual records, set like handwritten notes; numbers only where the records hold them
+   COLOUR night #141a33 → dusk #2b2350 → dawn #f6d9c8 → morning #fdf6ec → gold #f4c46b
+   TYPE Noto Sans KR for text, Gowun Batang for diary quotes and big titles
+   LAYOUT one centred reading column; phone: same column */
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:17px/1.9 "Noto Sans KR",system-ui,sans-serif;color:#2a2433;background:#fdf6ec;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3{margin:0;line-height:1.35;letter-spacing:-.02em;text-wrap:balance}
+h1,h2{font-family:"Gowun Batang",serif;font-weight:700}
+p{margin:0 0 14px}
+a{color:inherit}
+.col{max-width:780px;margin:0 auto}
+.wide{max-width:1040px;margin:0 auto}
+section,header,footer{padding:clamp(64px,10vw,120px) max(6vw,18px)}
+
+nav{position:sticky;top:0;z-index:9;background:rgba(20,26,51,.82);backdrop-filter:blur(8px);color:#e9e6f5;padding:0 max(6vw,18px)}
+nav .wide{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center;min-height:52px;font-size:14.5px}
+nav b{margin-right:auto;font-family:"Gowun Batang",serif;font-size:16px}
+nav a{text-decoration:none;opacity:.85}
+nav a:hover{opacity:1;color:#f4c46b}
+
+/* chapters: night to morning */
+.night{background:linear-gradient(#141a33,#1b2142);color:#e9e6f5}
+.dusk{background:linear-gradient(#1b2142,#2b2350 60%,#3d2e5c);color:#ece6f6}
+.dawn{background:linear-gradient(#3d2e5c,#a76d8a 30%,#f2c6b4 70%,#f6d9c8);color:#2a2433}
+.dawn .kicker,.dawn h2{color:#3a2140}
+.morning{background:linear-gradient(#f6d9c8,#fdf6ec 40%);color:#2a2433}
+.gold{background:radial-gradient(circle at 50% 0%,#fff3d6,#fdf6ec 60%);color:#2a2433}
+
+.kicker{display:block;font-size:14px;font-weight:700;letter-spacing:.12em;opacity:.75;margin-bottom:10px}
+.night .kicker,.dusk .kicker{color:#f4c46b;opacity:1}
+h2{font-size:clamp(28px,4.4vw,42px);margin-bottom:22px}
+.lead{font-size:18.5px;opacity:.92}
+
+/* hero */
+header.night{min-height:92vh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}
+header .stars{position:absolute;inset:0;background:radial-gradient(1.5px 1.5px at 12% 22%,#fff8,transparent),radial-gradient(1.5px 1.5px at 78% 14%,#fff9,transparent),radial-gradient(1px 1px at 40% 60%,#fff7,transparent),radial-gradient(1.5px 1.5px at 88% 70%,#fff8,transparent),radial-gradient(1px 1px at 25% 82%,#fff6,transparent),radial-gradient(1px 1px at 62% 34%,#fff7,transparent);pointer-events:none}
+header h1{font-size:clamp(36px,6.4vw,64px);margin:14px 0 24px}
+header h1 span{color:#f4c46b}
+header .sub{font-size:clamp(17px,2.2vw,20px);opacity:.9;max-width:680px;margin:0 auto}
+header .meta{margin-top:28px;font-size:14.5px;opacity:.7}
+.scroll-cue{margin-top:44px;font-size:14px;opacity:.6;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.scroll-cue{animation:none}}
+
+/* diary quote */
+.diary{font-family:"Gowun Batang",serif;font-size:clamp(19px,2.4vw,22px);line-height:1.75;margin:28px 0;padding:6px 0 6px 22px;border-left:3px solid currentColor}
+.night .diary,.dusk .diary{border-color:#f4c46b}
+.dawn .diary,.morning .diary,.gold .diary{border-color:#c9774f}
+.diary small{display:block;font-family:"Noto Sans KR",sans-serif;font-size:13.5px;letter-spacing:.04em;opacity:.7;margin-top:6px}
+.insight{font-family:"Gowun Batang",serif;font-weight:700;font-size:clamp(21px,2.8vw,26px);line-height:1.6;text-align:center;margin:44px auto 0;max-width:640px}
+.night .insight,.dusk .insight{color:#f4c46b}
+.dawn .insight,.morning .insight{color:#9a4a2c}
+
+/* prologue: 19 workplaces */
+.jobs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 8px}
+.jobs span{font-size:14px;border:1px solid rgba(233,230,245,.28);border-radius:999px;padding:3px 12px;background:rgba(255,255,255,.04)}
+.jobs span b{color:#f4c46b;font-weight:500;margin-right:6px}
+.scene{margin-top:40px;padding:22px 24px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(233,230,245,.14)}
+.scene h3{font-size:19px;margin-bottom:10px;color:#fff}
+.scene .when{display:block;font-size:13.5px;color:#f4c46b;margin-bottom:4px;letter-spacing:.04em}
+.scene p:last-child{margin-bottom:0}
+.scene .line{font-family:"Gowun Batang",serif;font-size:18px;color:#f4c46b;margin-top:12px}
+
+/* chapter day list */
+.days{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:14px}
+.days li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:4px 18px}
+.days .d{font-size:14px;font-weight:700;opacity:.75;padding-top:3px}
+.days q{font-family:"Gowun Batang",serif;quotes:"“" "”"}
+@media(max-width:560px){.days li{grid-template-columns:minmax(0,1fr)}}
+
+/* achievements in chapter 3 */
+.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+@media(max-width:820px){.works{grid-template-columns:minmax(0,1fr)}}
+.work{display:block;text-decoration:none;background:rgba(255,255,255,.72);border:1px solid rgba(58,33,64,.12);border-radius:16px;padding:16px 18px;color:#2a2433;transition:transform .15s}
+.work:hover{transform:translateY(-2px)}
+.work b{display:block;font-size:16px;margin-bottom:4px}
+.work span{display:block;font-size:14.5px;line-height:1.65;opacity:.85}
+.work em{display:block;font-style:normal;font-size:13.5px;color:#9a4a2c;margin-top:8px;font-weight:700}
+
+/* finale */
+.crown{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.1em;color:#9a5d12;background:#fbe7b4;border-radius:999px;padding:4px 14px;margin-bottom:14px}
+.finale h2{font-size:clamp(32px,5vw,50px)}
+.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:30px 0}
+@media(max-width:700px){.big3{grid-template-columns:minmax(0,1fr)}}
+.big3 div{background:#fff;border:1px solid #f0dcc0;border-radius:16px;padding:18px 18px 16px;text-align:center}
+.big3 strong{display:block;font-family:"Gowun Batang",serif;font-size:clamp(26px,3.4vw,34px);color:#9a5d12;line-height:1.2}
+.big3 span{display:block;font-size:14.5px;opacity:.8;margin-top:6px;line-height:1.5}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+@media(max-width:760px){.nums{grid-template-columns:minmax(0,1fr)}}
+.num{background:#fff;border:1px solid #efe2d2;border-radius:16px;padding:18px 20px}
+.num strong{display:block;font-family:"Gowun Batang",serif;font-size:32px;color:#c9774f;line-height:1.2}
+.num span{display:block;font-size:14.5px;opacity:.8;line-height:1.6;margin-top:4px}
+.bars{margin-top:22px;background:#fff;border:1px solid #efe2d2;border-radius:16px;padding:20px 22px}
+.bars h3{font-size:17px;margin-bottom:4px}
+.bars p.small{font-size:14px;opacity:.75;margin-bottom:14px}
+.bar{display:grid;grid-template-columns:56px minmax(0,1fr) 64px;gap:12px;align-items:center;margin:8px 0;font-size:14.5px}
+.bar i{display:block;height:14px;border-radius:7px;background:linear-gradient(90deg,#f2c6b4,#c9774f)}
+.bar b{font-weight:500;text-align:right}
+
+/* epilogue */
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}
+@media(max-width:640px){.links{grid-template-columns:minmax(0,1fr)}}
+.links a{display:block;text-decoration:none;background:#fff;border:1px solid #efe2d2;border-radius:14px;padding:14px 18px}
+.links a b{display:block}
+.links a span{font-size:14px;opacity:.75}
+.ending{font-family:"Gowun Batang",serif;font-size:clamp(20px,2.6vw,24px);line-height:1.85;text-align:center;margin:64px auto 0;max-width:700px}
+.ending b{color:#9a4a2c}
+footer{background:#141a33;color:#cfcbe0;font-size:14.5px;padding-top:44px;padding-bottom:44px}
+footer p{margin:0 0 8px}
+</style>
+</head>
+<body>
+<nav aria-label="이야기 차례">
+  <div class="wide">
+    <b>장아름</b>
+    <a href="#prologue">열아홉 번의 일터</a>
+    <a href="#aug">8월</a>
+    <a href="#sep">9월</a>
+    <a href="#oct">10월</a>
+    <a href="#nov">11월</a>
+    <a href="#finale">수석 수료</a>
+    <a href="#now">지금</a>
+  </div>
+</nav>
+
+<header class="night">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="col" style="position:relative">
+    <span class="kicker">K-뉴딜 아카데미 SKT ALEPH 1기</span>
+    <h1>열아홉 번의 일터를 지나,<br><span>나를 아끼는 법을 배운 석 달</span></h1>
+    <p class="sub">보건학을 전공한 비전공 신입이 AI·네트워크·보안을 처음 배우며,<br>매일 아침과 저녁의 기록으로 기술과 마음근력을 함께 키워<br>수석으로 수료하기까지의 이야기입니다.</p>
+    <p class="meta">2026. 8. 11. ~ 11. 12. · 리추얼 기록 64일 · 이 이야기의 문장은 모두 그날 제가 쓴 기록입니다</p>
+    <p class="scroll-cue" aria-hidden="true">↓ 밤에서 아침까지</p>
+  </div>
+</header>
+
+<section class="night" id="prologue">
+  <div class="col">
+    <span class="kicker">PROLOGUE · 2014 – 2026</span>
+    <h2>열아홉 번의 일터에서<br>사람의 마음을 배웠습니다</h2>
+    <p class="lead">밥버거 가게, 휴대폰 공장, 통신 매장, 뷔페, 피부과, 쌀국수집, 카페.<br>2014년부터 열아홉 곳에서 일했습니다.<br>일은 매번 달랐지만, 배운 것은 늘 사람의 마음이었습니다.</p>
+    <div class="jobs" aria-label="일했던 곳 19곳">
+      <span><b>2014</b>김천대 교육기부</span><span><b>2014</b>스시마당</span><span><b>2014</b>봉구스 밥버거</span><span><b>2015</b>드림디포</span><span><b>2016</b>휴대폰 공장</span><span><b>2016</b>LG유플러스 매장</span><span><b>2017</b>샤로니스 뷔페</span><span><b>2017</b>2block</span><span><b>2017</b>인터넷 방송</span><span><b>2018</b>카페동이</span><span><b>2018</b>유니클로</span><span><b>2018</b>쿠팡</span><span><b>2018</b>피부과 코디네이터</span><span><b>2019</b>꿀벌나라테마공원</span><span><b>2021</b>퍼틴 쌀국수</span><span><b>2022</b>AI 학습 데이터 구축</span><span><b>2024</b>클라우디나인 카페</span><span><b>2026</b>웅진달서국밥</span><span><b>2026</b>비에스비</span>
+    </div>
+
+    <div class="scene">
+      <span class="when">통신 매장 · 약 10개월</span>
+      <h3>신뢰는 오래 쌓이고, 한순간에 무너졌습니다</h3>
+      <p>낯선 사람과 말하는 것이 어려워 일부러 사람을 가장 많이 만나는 일을 골랐습니다.<br>진심 어린 칭찬과 지킨 약속으로 고객의 마음을 여는 법을 곁에서 배웠습니다.<br>하지만 리더의 감정이 무너진 날이면 동료들이 하나둘 매장을 떠났고, 그날의 매출에도 그대로 드러났습니다.<br>아르바이트로 시작한 저는 가라앉은 날일수록 동료들의 기분을 먼저 끌어올렸고, 정직원 주임을 거쳐 부지점장 직급을 제안받았습니다.</p>
+      <p class="line">리더가 만드는 공기가 팀의 성과가 됩니다.</p>
+    </div>
+
+    <div class="scene">
+      <span class="when">피부과 코디네이터 · 첫 직장</span>
+      <h3>마음이 다친 사람은 남의 마음을 지켜 주기 어렵습니다</h3>
+      <p>아픈 사람이 마음까지 다치지 않는 곳을 만들고 싶어 병원에 들어갔습니다.<br>그런데 안에서 본 병원은 관리자의 기분에 따라 공기가 바뀌었고, 굳은 표정은 환자분들께 그대로 전해졌습니다.<br>저는 힘든 날에도 환자분을 만나기 전 숨을 고르고 표정을 가다듬었습니다.<br>제가 받은 감정을 다음 사람에게 넘기지 않기 위해서였습니다.<br>그때 서로를 지켜 준 동료들과는 8년째 인연을 이어 가고 있습니다.</p>
+      <p class="line">친절은 각오가 아니라, 마음의 여유에서 나옵니다.</p>
+    </div>
+
+    <div class="scene">
+      <span class="when">AI 학습 데이터 구축 사업 · 2022</span>
+      <h3>효율만 좇은 손보다, 사람을 배운 손이 더 잘 잡았습니다</h3>
+      <p>로봇 손이 물건 100여 개를 쥐고, 잡고, 흔들고, 돌리고, 긁는 데이터를 모았습니다.<br>기계가 움직이기 편하게 설계된 손은 무겁고 울퉁불퉁한 물건을 자꾸 놓쳤습니다.<br>저는 사람이 그 물건을 드는 손을 떠올려 로봇의 손 모양을 사람의 그립에 맞췄고, 들지 못하던 물건의 데이터까지 모았습니다.</p>
+      <p class="line">AI도 결국 사람에게서 배웁니다.</p>
+    </div>
+
+    <p class="insight">남의 마음을 살피는 법은 충분히 배웠습니다.<br>그런데 그 마음을 저에게 돌려주는 법은 아직 몰랐습니다.</p>
+    <p style="text-align:center;margin-top:30px;opacity:.8">그리고 2026년 여름, 처음으로 AI와 네트워크를 배우기로 했습니다.</p>
+  </div>
+</section>
+
+<section class="night" id="aug" style="padding-top:20px">
+  <div class="col">
+    <span class="kicker">CHAPTER 1 · 8월</span>
+    <h2>비전공자라 어려운 부분도 있겠지만</h2>
+    <p class="lead">첫날 저는 내향적인 사람들 사이에서 가장 나이 많은 사람으로 조장을 맡겠다고 손을 들었습니다.<br>하지만 수업은 일주일 만에 제 속도를 앞질렀습니다.</p>
+    <div class="diary">"오늘 학원 가는 길에 (비전공자라 어려운 부분도 있을테지만 그럼에도) 수업을 잘 따라가는 상상을 하였다."<small>8. 12. 아침, 기분 좋아지는 생각</small></div>
+    <ul class="days">
+      <li><span class="d">8. 12.</span><span>모르는 부분을 메모해 두었다가 강사님께 다시 설명을 부탁드렸습니다.</span></li>
+      <li><span class="d">8. 19.</span><span>점점 어려워지는 이론을 따라가지 못한 날, 저에게 남긴 말은 <q>집에 가서 복습하고 자자... 오늘도 고생했다.</q>였습니다.</span></li>
+      <li><span class="d">8. 20.</span><span>처음으로 ChatGPT를 공부에 써 보았고, <q>매일 사용해서 도움을 받자.</q>고 적었습니다.</span></li>
+      <li><span class="d">8. 27.</span><span>막히는 문제를 AI와 함께 스스로 풀어 보려 애썼습니다.</span></li>
+    </ul>
+    <div class="diary">"점점 더 어려워지는 수업인데, 힘내자..."<small>8. 21. 마무리, 오늘의 나에게 하는 한마디</small></div>
+    <p>동료에게는 매일 장점을 찾아 칭찬했지만, 저에게 건넨 말은 짧은 구호와 말줄임표가 전부였습니다.</p>
+    <p class="insight">남의 장점은 금방 찾는 사람이,<br>자신에게는 "힘내자..." 한마디만 남겼습니다.</p>
+  </div>
+</section>
+
+<section class="dusk" id="sep">
+  <div class="col">
+    <span class="kicker">CHAPTER 2 · 9월</span>
+    <h2>남을 먼저 데우던 시간</h2>
+    <p class="lead">쉬는 시간과 점심시간에도 실습과 과제를 붙잡았습니다.<br>그러면서도 지친 동료가 보이면 먼저 다가가 웃음을 만들었습니다.</p>
+    <div class="diary">"다정함이 세상을 구한다!!"<small>9. 4. 아침, 오늘 쓸 나의 장점</small></div>
+    <ul class="days">
+      <li><span class="d">9. 3.</span><span>동료의 힘든 컨디션은 세심하게 헤아려 칭찬하면서, 저에게는 <q>힘든 만큼 웃는 날이 더 많아질 거라 생각해~</q>라고만 적었습니다.</span></li>
+      <li><span class="d">9. 9.</span><span>부장님의 마음근력 강의를 들은 날, <q>편도체를 비활성화 시켜보자!</q>라고 썼습니다.</span></li>
+      <li><span class="d">9. 10.</span><span>화장실에 비누가 없어 곤란한 분들께 가지고 있던 핸드워시를 건넸습니다.</span></li>
+      <li><span class="d">9. 14.</span><span><q>스스로를 타인과 비교하지 않고 나의 템포로 묵묵히 걸어가자!</q></span></li>
+    </ul>
+    <div class="diary">"나에게도 칭찬을 해주자! 오늘도 잘했어!"<small>9. 21. 마무리, 오늘의 나에게 하는 한마디</small></div>
+    <p>쉬는 시간마다 사람들에게 장점을 하나씩 말해 주기로 한 날이었습니다.<br>그날 처음으로, 그 칭찬의 끝에 저를 넣었습니다.</p>
+    <p class="insight">다정함을 남에게만 쓰면 금방 바닥납니다.<br>나에게도 나눠 줄 때 오래 갑니다.</p>
+  </div>
+</section>
+
+<section class="dawn" id="oct">
+  <div class="col">
+    <span class="kicker">CHAPTER 3 · 10월</span>
+    <h2>혼자도 좋지만,<br>함께하면 즐거움은 덤</h2>
+    <p class="lead">해커톤이 시작됐습니다.<br>처음 보는 공격과 방어 앞에서 걱정이 앞섰지만, 혼자 버티지 않기로 했습니다.</p>
+    <ul class="days">
+      <li><span class="d">10. 6.</span><span><q>방어전이 처음이라 걱정됐지만 조원들과 협력도 하고 LLM 도움을 받아 즐겁게 할 수 있었다.</q></span></li>
+      <li><span class="d">10. 13.</span><span>막히면 먼저 스스로, 그다음 AI와 동료와 함께 끝까지 풀었습니다. 통과한 부분은 다른 분들께 공유했습니다.</span></li>
+      <li><span class="d">10. 16.</span><span>늘 남을 관찰하던 제가 <q>오늘은 타인이 아닌 나를 좋아하고 나를 관찰하는 시간</q>을 가져 보기로 했습니다.</span></li>
+      <li><span class="d">10. 19.</span><span>자신감이 흔들린 날, 혼자 삼키지 않고 믿는 분을 찾아가 조언을 구했습니다.</span></li>
+      <li><span class="d">10. 20.</span><span>마지막 과제로 만든 웹앱에 동료들을 초대해 피드백을 받고 고쳤습니다.</span></li>
+      <li><span class="d">10. 29.</span><span>한 동료와 생각이 달랐던 부분을 피하지 않고, 이유를 묻고 제 생각을 솔직하게 말했습니다.</span></li>
+    </ul>
+    <div class="diary">"혼자 하는 것도 스스로 해결 능력을 키울 수 있어서 좋지만 함께 하면 즐거움도 덤으로 느낄 수 있다는 것을 기억하자!"<small>10. 14. 마무리, 해커톤 방어전을 마친 날</small></div>
+    <div class="diary">"오늘 컨디션이 좋지 않았음에도 불구하고 힘낸 나에게 박수를 보내주자!!"<small>10. 21. 마무리</small></div>
+    <p>8월의 "힘내자..."는 10월에 "힘낸 나에게 박수를"이 되었습니다.<br>같은 피곤한 하루였지만, 이제는 저의 피곤함도 동료를 대하듯 헤아렸습니다.</p>
+
+    <div class="works">
+      <a class="work" href="https://areum-security.vercel.app" target="_blank" rel="noopener"><b>11겹의 방어선</b><span>해커톤에서 점령된 자료실을 되찾고, 보안 에이전트 「름셰브」까지 구현했습니다.</span><em>모든 단계 통과 →</em></a>
+      <a class="work" href="https://areum-research.vercel.app" target="_blank" rel="noopener"><b>AI와 함께 쓴 첫 논문</b><span>AI가 잘못 읽은 해석을 원자료로 바로잡고, 결과를 앱으로 옮겼습니다.</span><em>과정 우수사례 수록 →</em></a>
+      <a class="work" href="https://areum-our-nook.vercel.app" target="_blank" rel="noopener"><b>Our Nook</b><span>과정이 끝나도 동료들과 내면소통을 이어 갈 작은 공간을 만들었습니다.</span><em>지금도 동료 20명이 사용 →</em></a>
+    </div>
+    <p class="insight">기술은 혼자 익혔지만,<br>끝까지 해낸 힘은 함께에서 나왔습니다.</p>
+  </div>
+</section>
+
+<section class="morning" id="nov">
+  <div class="col">
+    <span class="kicker">CHAPTER 4 · 11월</span>
+    <h2>내가 보는 나보다,<br>타인이 보는 내가 더 괜찮은 사람</h2>
+    <p class="lead">자격증 필기에 합격한 날, 많은 동료가 "잘 할 줄 알았다"고 말해 주었습니다.</p>
+    <div class="diary">"내가 보는 나보다 타인이 보는 내가 훨씬 더 괜찮은 사람이구나를 느끼게 된 하루였다. 스스로를 더 믿어주고 더 칭찬해주자!"<small>11. 3. 마무리</small></div>
+    <p>그날부터 닷새 동안, 저는 '오늘 쓸 나의 장점'을 동료와 룸메이트가 말해 준 저의 장점으로 시작했습니다.<br>꼼꼼함, 분위기를 푸는 장난스러움, 활기찬 에너지, 끝까지 해내는 자세, 자기 관리.<br>남이 건넨 칭찬을 흘려보내지 않고, 제 것으로 받아들이는 연습이었습니다.</p>
+    <div class="diary">"누구보다 나를 믿고 스스로를 의심하지 않았으면 좋겠어."<small>11. 9. 마무리</small></div>
+    <ul class="days">
+      <li><span class="d">11. 10.</span><span><q>이 과정을 시작하면서 느낀 가장 큰 변화는 웃음이 많아졌다는 점이다.</q></span></li>
+      <li><span class="d">11. 11.</span><span>마지막 리추얼을 쓰는데, 동료들이 이렇게 많이 쓰냐며 놀랐습니다. 하고 싶은 말이 그만큼 많았습니다.</span></li>
+    </ul>
+    <div class="diary">"늦게 자는 날도 많았고 따라가지 못해서 힘든 날도 많았는데 웃으면서, 즐기면서 잘 지낸 것 같아. 앞으로 한 발짝 더 나아갔다는 생각이 들어서 다행인 것 같아."<small>11. 11. 마지막 수업 날, 오늘의 나에게 하는 한마디</small></div>
+    <p class="insight">칭찬을 받아들이는 것도<br>연습이 필요한 능력이었습니다.</p>
+  </div>
+</section>
+
+<section class="gold finale" id="finale">
+  <div class="col" style="text-align:center">
+    <span class="crown">2026. 11. 12. 수료</span>
+    <h2>입과생 140여 명 가운데,<br>수석으로 수료했습니다</h2>
+    <div class="big3">
+      <div><strong>수석</strong><span>입과생 140여 명 가운데<br>수석 수료</span></div>
+      <div><strong>최우수반</strong><span>함께한 반이<br>최우수반으로 수료</span></div>
+      <div><strong>최고 평가</strong><span>마음근력 평가에서<br>가장 높은 평가</span></div>
+    </div>
+    <p>석 달 전 "비전공자라 어려운 부분도 있을테지만"이라고 괄호 속에 적던 사람이었습니다.<br>잘해서 받은 결과라기보다, 매일 쓰고 매일 끝까지 해낸 결과였습니다.</p>
+  </div>
+</section>
+
+<section id="numbers" style="padding-top:20px;background:#fdf6ec">
+  <div class="col">
+    <span class="kicker">기록이 말해 주는 변화</span>
+    <h2 style="font-size:clamp(24px,3.4vw,32px)">64일의 리추얼 기록에 남은 숫자</h2>
+    <div class="nums">
+      <div class="num"><strong>64일</strong><span>아침 리추얼과 마무리 리추얼을<br>함께 남긴 날</span></div>
+      <div class="num"><strong>54일</strong><span>64일 중, 아침 명상 5분을<br>끝까지 채운 날</span></div>
+      <div class="num"><strong>58일</strong><span>64일 중, 아침에 세운 목표를<br>'했다'로 돌아본 날</span></div>
+    </div>
+    <div class="bars">
+      <h3>저녁에 하루를 돌아보며 쓴 글의 길이</h3>
+      <p class="small">'아침 행동 돌아보기'와 '오늘의 나에게 하는 한마디'를 합친 하루 평균 글자 수</p>
+      <div class="bar"><span>8월</span><i style="width:17%"></i><b>61자</b></div>
+      <div class="bar"><span>9월</span><i style="width:19%"></i><b>68자</b></div>
+      <div class="bar"><span>10월</span><i style="width:66%"></i><b>237자</b></div>
+      <div class="bar"><span>11월</span><i style="width:100%"></i><b>359자</b></div>
+    </div>
+    <p style="margin-top:18px">나에게 하는 말의 온도도 달라졌습니다.<br>제가 설계한 <a href="https://areum-ritual.vercel.app" target="_blank" rel="noopener">리추얼 마음근력 판정</a>의 4단계 수준표로 재 보니, 나에게 쓴 말이 첫 4주 평균 1.5단계에서 마지막 4주 2.9단계로 올라, 남에게 쓴 말(3.2단계)을 거의 따라잡았습니다.</p>
+  </div>
+</section>
+
+<section id="now" style="background:#fdf6ec;padding-top:30px">
+  <div class="col">
+    <span class="kicker">EPILOGUE · 지금</span>
+    <h2>여정은 끝나지 않았습니다</h2>
+    <p>제가 만든 Our Nook에서는 과정을 마친 동료 20명이 지금도 서로의 하루를 나눕니다.<br>부장님의 제안으로, 학생들의 리추얼 기록을 순위가 아닌 성장으로 판정하는 평가 시스템도 설계했습니다.<br>이 이야기의 문장들은 그 시스템이 처음으로 읽은 기록이기도 합니다.</p>
+    <div class="links">
+      <a href="https://areum-security.vercel.app" target="_blank" rel="noopener"><b>보안 해커톤 · 11겹의 방어선</b><span>areum-security.vercel.app</span></a>
+      <a href="https://areum-research.vercel.app" target="_blank" rel="noopener"><b>개인정보 노출 연구와 앱</b><span>areum-research.vercel.app</span></a>
+      <a href="https://areum-our-nook.vercel.app" target="_blank" rel="noopener"><b>Our Nook</b><span>areum-our-nook.vercel.app</span></a>
+      <a href="https://areum-ritual.vercel.app" target="_blank" rel="noopener"><b>리추얼 마음근력 판정 시스템</b><span>areum-ritual.vercel.app</span></a>
+    </div>
+    <p class="ending">열아홉 번의 일터에서 저는 <b>남의 마음을 살피는 법</b>을 배웠고,<br>석 달의 기록에서 그 마음을 <b>저에게도 돌려주는 법</b>을 배웠습니다.<br>네트워크가 끊기지 않는 것은 장비가 좋아서만이 아니라<br>그것을 지키는 사람이 지치지 않기 때문입니다.<br>매일의 기록이 사람을 지치지 않게 하고,<br>지치지 않는 사람이 결국 끝까지 연결을 지켜 냅니다.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wide">
+    <p>장아름 · reum2kr@gmail.com</p>
+    <p>인용한 문장은 2026. 8. 11. ~ 11. 12. ALEPH 마음근력 과정의 제 리추얼 기록 원문입니다. 기록 속 동료 이름은 밝히지 않았습니다.</p>
+  </div>
+</footer>
+</body>
+</html>
