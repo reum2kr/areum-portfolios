@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>보안 에이전트 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a security write-up shown to a hiring team, calm and exact
+   IDEA the checkpoint line a request must pass, taken from her own vault app's night palette
+   PICTURE a request travelling through eleven checkpoints, each one able to turn it away
+   COLOUR night #0f1828 ground, panel #15233b, teal #8fd8de lead, rose #e98a9b for blocks, amber #f2c46b for alerts
+   TYPE IBM Plex Sans KR 700 for titles + Noto Sans KR for text, JetBrains Mono for rule names
+   LAYOUT laptop: title and figures across the top, checkpoint line full width beneath; phone: line turns vertical */
+:root{color-scheme:dark;--bg:#0f1828;--panel:#15233b;--line:#2a3c59;--ink:#eef3f8;--soft:#a9b8cb;--teal:#8fd8de;--rose:#e98a9b;--amber:#f2c46b;--green:#9ad7a4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3{font-family:"IBM Plex Sans KR","Noto Sans KR",sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:14px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px}
+a{color:var(--teal)}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band+.band{border-top:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;padding:12px max(5vw,16px)}
+nav b{font-family:"IBM Plex Sans KR",sans-serif;margin-right:auto}
+nav a{color:var(--soft);text-decoration:none;font-size:14px;padding:6px 0}
+nav a:hover,nav a:focus-visible{color:var(--teal)}
+.course{display:inline-block;margin:0 0 16px;padding:7px 16px;border-radius:999px;background:var(--amber);color:#0f1828;font-weight:700;font-size:16px;box-shadow:0 0 0 4px rgba(242,196,107,.18)}
+.lead{color:var(--soft);font-size:17px;max-width:62ch}
+.top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.top .side{align-self:center}
+.art-live{position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.art-live img{display:block;width:100%;height:auto;border:0;border-radius:0;box-shadow:none;transform-origin:30% 45%;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1) translate(0,0)}to{transform:scale(1.07) translate(-1.2%,.6%)}}
+.beam{position:absolute;left:12%;top:31%;width:62%;height:20%;transform:rotate(6deg);transform-origin:left center;background:radial-gradient(ellipse at 22% 50%,rgba(255,245,200,.85),rgba(140,220,255,.35) 40%,transparent 70%);mix-blend-mode:screen;filter:blur(6px);animation:pulse 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes pulse{0%,100%{opacity:.25}50%{opacity:.8}}
+.spark{position:absolute;--y:41%;left:24%;top:var(--y);width:7px;height:7px;border-radius:50%;background:#fff6cf;box-shadow:0 0 10px 3px rgba(255,236,150,.9);opacity:0;animation:fly 2.8s linear infinite;pointer-events:none}
+.s2{--y:37%;animation-delay:.45s;animation-duration:3.2s}
+.s3{--y:44%;animation-delay:.9s}
+.s4{--y:39%;animation-delay:1.35s;animation-duration:2.5s;width:5px;height:5px}
+.s5{--y:46%;animation-delay:1.8s;animation-duration:3.4s}
+.s6{--y:42%;animation-delay:2.2s;width:5px;height:5px}
+@keyframes fly{0%{left:24%;top:var(--y);opacity:0;transform:scale(.6)}12%{opacity:1}80%{opacity:.8}100%{left:72%;top:calc(var(--y) + 8%);opacity:0;transform:scale(1.1)}}
+@media(prefers-reduced-motion:reduce){.art-live img,.beam,.spark{animation:none}.spark{display:none}}
+
+.hero-art figcaption{margin-top:10px}
+header.band{padding-top:clamp(18px,2.4vw,32px)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fig-n{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.fig-n strong{display:block;font-family:"IBM Plex Sans KR",sans-serif;font-size:clamp(28px,3.4vw,38px);line-height:1.1;color:var(--teal)}
+.fig-n span{color:var(--soft);font-size:14px}
+.who{color:var(--soft);font-size:14px;margin-top:14px}
+/* checkpoint line */
+.route{position:relative;margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:8px}
+.route::before{content:"";position:absolute;left:0;right:0;top:22px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--teal),#5aa7c7)}
+.token{position:absolute;top:15px;left:0;width:18px;height:18px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 5px rgba(143,216,222,.25);animation:go 9s linear infinite}
+@keyframes go{from{left:0}to{left:calc(100% - 18px)}}
+@media(prefers-reduced-motion:reduce){.token{animation:none;left:calc(100% - 18px)}}
+.st{position:relative;padding-top:58px;text-align:center}
+.st::before{content:"";position:absolute;top:14px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--bg);border:4px solid var(--teal)}
+.st b{display:block;font-size:14px;line-height:1.35}
+.st small{display:block;color:var(--rose);font-size:13px;line-height:1.35;margin-top:4px}
+.route-cap{color:var(--soft);font-size:14px;margin-top:14px}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:minmax(0,1fr);gap:0;padding-left:34px}.route::before{left:11px;right:auto;top:0;bottom:0;width:4px;height:auto}.token{display:none}.st{text-align:left;padding:0 0 14px}.st::before{top:4px;left:-32px;margin-left:0}.st small{display:inline;margin-left:8px}}
+/* tables */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--soft);font-weight:500;font-size:14px}
+td:first-child{font-weight:700;white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+/* xdr bars */
+.xdr{display:grid;gap:12px;margin-top:8px}
+.xr{display:grid;grid-template-columns:9.5em minmax(0,1fr) 6.5em;gap:12px;align-items:center}
+.xr .nm{font-size:15px}
+.bar{display:flex;height:26px;border-radius:6px;overflow:hidden;background:var(--panel)}
+.bar i{display:block;height:100%}
+.b1{background:var(--rose)}.b2{background:var(--amber)}.b3{background:#5a6f8c}
+.xr .ct{font-size:13px;color:var(--soft);white-space:nowrap;text-align:right}
+.key{display:flex;gap:16px;flex-wrap:wrap;color:var(--soft);font-size:14px;margin-top:12px}
+.key span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+@media(max-width:560px){.xr{grid-template-columns:minmax(0,1fr) auto}.xr .bar{grid-column:1/-1;grid-row:2}}
+.xdrband{background:#0c1422}
+.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:clamp(20px,3vw,32px) 0;counter-reset:none}
+.pp{position:relative;background:var(--panel);border:1px solid var(--line);padding:16px 18px 14px;display:flex;flex-direction:column;gap:6px}
+.pp:first-child{border-radius:14px 0 0 14px}.pp:last-child{border-radius:0 14px 14px 0}
+.pp+.pp{border-left:0}
+.pp:not(:last-child)::after{content:"";position:absolute;right:-11px;top:50%;margin-top:-10px;width:20px;height:20px;background:var(--teal);clip-path:polygon(0 0,100% 50%,0 100%);z-index:1}
+.pp b{font-family:"IBM Plex Sans KR",sans-serif;font-size:18px;color:var(--teal)}
+.pp span{color:var(--soft);font-size:14px;line-height:1.5;flex:1}
+.pp code{color:var(--ink)}
+@media(max-width:820px){.pipe{grid-template-columns:minmax(0,1fr)}.pp,.pp:first-child,.pp:last-child{border-radius:0}.pp:first-child{border-radius:14px 14px 0 0}.pp:last-child{border-radius:0 0 14px 14px}.pp+.pp{border-left:1px solid var(--line);border-top:0}.pp:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-11px;margin:0 0 0 -10px;clip-path:polygon(0 0,100% 0,50% 100%)}}
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:980px){.mods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.mods{grid-template-columns:minmax(0,1fr)}}
+.mod{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.mod h3{margin:0}
+.techs{display:flex;flex-wrap:wrap;gap:6px}
+.tech{font-size:13px;border:1px solid var(--line);border-radius:8px;padding:3px 8px;background:var(--bg)}
+.tech b{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--teal);margin-right:5px}
+.mod ul{margin:0;padding-left:1.1em;color:var(--soft);font-size:14px}
+.mod ul li{margin-bottom:2px}
+.mod .bar{margin-top:auto}
+.mod .ct{font-size:13px;color:var(--soft)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+ul.tight{margin:0;padding-left:1.2em}
+ul.tight li{margin-bottom:6px}
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--line);margin-left:6px}
+.tl li{position:relative;padding:0 0 18px 22px}
+.tl li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--amber)}
+.tl li.done::before{border-color:var(--green);background:var(--green)}
+.tl b{display:block}
+.tl span{color:var(--soft);font-size:15px}
+.gal{display:flex;gap:18px;align-items:flex-start;margin-top:22px}
+.gal+.gal{margin-top:18px}
+@media(max-width:760px){.gal{flex-direction:column}.gal>figure{flex:none!important;width:100%}}
+/* shots */
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+@media(max-width:1000px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.shots{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+figcaption{color:var(--soft);font-size:14px;margin-top:10px;padding-left:18px;position:relative}
+figcaption::before{content:"";position:absolute;left:0;top:.42em;width:10px;height:11px;background:var(--teal);clip-path:polygon(0 0,100% 50%,0 100%)}
+.slot{display:grid;place-items:center;min-height:240px;border:2px dashed var(--line);border-radius:12px;color:var(--soft);text-align:center;padding:20px}
+.tag{display:inline-block;font-size:13px;padding:1px 9px;border-radius:999px;border:1px solid currentColor;margin:0 4px 4px 0;white-space:nowrap}
+.t-ok{color:var(--green)}.t-mock{color:var(--amber)}.t-no{color:var(--rose)}.t-code{color:var(--teal)}
+.rules{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.rules code{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+footer{color:var(--soft);font-size:14px}
+footer a{word-break:break-all}
+</style>
+</head>
+<body>
+
+<nav aria-label="섹션">
+  <div class="wrap">
+    <b>장아름 · 보안 에이전트</b>
+    <a href="#xdr">XDR 판정</a>
+    <a href="#defense">방어선</a>
+    <a href="#record">통과 기록</a>
+    <a href="#trace">장애 추적</a>
+    <a href="#agent">름셰브</a>
+    <a href="#honest">기록 원칙</a>
+    <a href="#screens">화면</a>
+  </div>
+</nav>
+
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <p class="course">K-뉴딜 아카데미 SKT ALEPH 1기 · AI 네트워크·보안 해커톤</p>
+        <h1>점령된 자료실을 되찾은 11겹의 방어선</h1>
+        <p class="lead" style="margin-top:16px">AI 네트워크·보안 해커톤에서, 공격자에게 내용이 공개된 가상의 「최부장 비밀 자료실」을 넘겨받아 제로트러스트 방식으로 다시 잠그고, 그 위에 위협을 탐지하고 보여 주는 보안 에이전트 「름셰브」까지 직접 구현했습니다.</p>
+        <p class="who">2026.10 · 개인 수행 · AI 바이브코딩으로 구현하고, 기능 선택·검증·원인 판단은 직접 했습니다.</p>
+        <div class="figs" style="margin-top:22px">
+        <div class="fig-n"><strong>11겹</strong><span>요청이 지나야 하는 방어선</span></div>
+        <div class="fig-n"><strong>6종</strong><span>공격 유형별 XDR 판정기</span></div>
+        <div class="fig-n"><strong>28개</strong><span>MITRE ATT&amp;CK 기법 12개에 근거한 탐지 패턴</span></div>
+        <div class="fig-n"><strong>전 단계</strong><span>실습과 최종 방어전 통과</span></div>
+      </div>
+      </div>
+      <div class="side">
+      <figure class="hero-art">
+        <div class="art-live">
+          <img src="img/hero-art.jpg" alt="해커톤 공동 방어전 그림. 교육생들이 모니터 앞에서 손을 뻗어 빛줄기를 쏘고, 최 부장의 도플갱어 괴물들이 날아가며 흩어짐">
+          <span class="beam" aria-hidden="true"></span>
+          <span class="spark s1" aria-hidden="true"></span><span class="spark s2" aria-hidden="true"></span><span class="spark s3" aria-hidden="true"></span><span class="spark s4" aria-hidden="true"></span><span class="spark s5" aria-hidden="true"></span><span class="spark s6" aria-hidden="true"></span>
+        </div>
+        <figcaption>해커톤 「BYTE BACK」 공동 방어전. 반 전체가 공동 게이지를 함께 채우며 방어했습니다.</figcaption>
+      </figure>
+
+      </div>
+    </div>
+
+    <div class="route" role="img" aria-label="요청이 로그인부터 복구까지 11개의 방어선을 차례로 지나는 그림">
+      <div class="token" aria-hidden="true"></div>
+      <div class="st"><b>자료를 코드 밖으로</b><small>공개 파일 404</small></div>
+      <div class="st"><b>진짜 로그인</b><small>토큰 없으면 401</small></div>
+      <div class="st"><b>내 자료만</b><small>남의 메모 404</small></div>
+      <div class="st"><b>서버 한곳으로</b><small>DB 직접 권한 회수</small></div>
+      <div class="st"><b>등록 기기만</b><small>미등록 거부</small></div>
+      <div class="st"><b>이상 접속 재확인</b><small>재로그인 요구</small></div>
+      <div class="st"><b>구역 나누기</b><small>다른 구역 거부</small></div>
+      <div class="st"><b>도플갱어 탐지</b><small>권한 회수 제안</small></div>
+      <div class="st"><b>백업 복구</b><small>삭제·변조 되살림</small></div>
+      <div class="st"><b>기기 승인 앱</b><small>승인 전 자료 숨김</small></div>
+      <div class="st"><b>탈환 작전실</b><small>출처 붙은 관제</small></div>
+    </div>
+    <p class="route-cap">처음에는 누구나 주소만 알면 메모를 읽을 수 있었습니다. 방어선을 하나씩 더하며, 각 방어선이 무엇을 막는지 실제 요청으로 확인했습니다.</p>
+  </div>
+</header>
+
+<section class="band xdrband" id="xdr">
+  <div class="wrap">
+    <h2>공격 기법을 근거로 경보를 판정했습니다</h2>
+    <p class="lead">수업용 Wazuh 형식 경보 6종을 받아, 공격 유형마다 경보를 읽고, MITRE ATT&amp;CK 기법을 근거로 세운 패턴에 맞춰 차단·알림·기록 중 하나로 판정하고, 차단 대상만 만료 시간이 있는 거부 규칙으로 바꾸는 판정기를 만들었습니다.</p>
+    <div class="pipe">
+      <div class="pp"><b>경보 읽기</b><span>시각·출발 주소·계정·수준·설명만 뽑고, 비밀값처럼 보이는 문자열은 [가림] 처리. 원본 경보는 고치지 않음</span><code>read-alerts.mjs</code></div>
+      <div class="pp"><b>기법 패턴</b><span>유형마다 ATT&amp;CK 기법 번호를 근거로 3~5개의 탐지 패턴 정의</span><code>patterns.json</code></div>
+      <div class="pp"><b>판정</b><span>경보 하나에 행동·확신도·이유를 돌려줌. 파일·네트워크 접근 없는 순수 함수</span><code>decide.mjs</code></div>
+      <div class="pp"><b>대응</b><span>차단 후보만 주소별 1시간 만료 거부 규칙으로, 정상 기록이 있는 주소와 내부 대역은 제외</span><code>respond.mjs</code></div>
+    </div>
+    <div class="mods" id="xdrMods"></div>
+    <div class="key"><span style="--c:var(--rose)">차단 block</span><span style="--c:var(--amber)">알림 alert</span><span style="--c:#5a6f8c">기록 record</span></div>
+    <div class="two" style="margin-top:clamp(28px,4vw,44px)">
+      <div>
+        <h3>판단 기준을 사람이 정했습니다</h3>
+        <ul class="tight">
+          <li>무차별 로그인은 확신도 0.85 이상이면 차단, 0.5 이상이면 알림, 그 아래는 기록으로 나눴습니다.</li>
+          <li>웹 주입은 같은 주소에서 5번 이상 반복될 때만 차단하고, 한 번뿐인 시도는 일부러 알림으로 남겨 사람이 판단하게 했습니다.</li>
+          <li>무차별 로그인과 웹 주입에서 <b>정상 이벤트를 차단한 경우 0건</b>을 확인했습니다.</li>
+          <li>판정 요청에 출발 주소 항목이 없어, 거부 규칙은 접속 판정 앞에 꽂을 수 있는 별도 확인 단계로 두었습니다.</li>
+        </ul>
+      </div>
+      <figure>
+        <img src="img/agent-xdr.jpg" alt="름셰브 보안 기록 화면. 학습 자료실 접속 허용 기록과, 등록되지 않은 기기의 로그인 시도를 탐지해 막은 XDR 사건이 근거와 규칙과 함께 표시됨">
+        <figcaption>름셰브 「보안 기록」. 접속 허용 기록과 미등록 기기 로그인을 막은 XDR 사건을 근거·규칙과 함께 보여 줍니다. 작동 가정 시연 화면이며 데이터는 가상입니다.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="defense">
+  <div class="wrap">
+    <h2>방어선마다 막은 것과 확인한 방법</h2>
+    <p class="lead">화면에서 버튼을 숨기는 것으로 끝내지 않고, 서버와 데이터베이스가 직접 거부하도록 만들었습니다.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>방어선</th><th>한 일</th><th>확인한 방법</th></tr></thead>
+        <tbody id="defRows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="record">
+  <div class="wrap">
+    <h2>모든 단계를 통과했습니다</h2>
+    <p class="lead">해커톤 기록 화면에 남은 실제 결과입니다.<br>자료실 방어와 XDR 작전, 이후 방어전까지 한 단계도 빠짐없이 통과했습니다.</p>
+    <div class="gal">
+      <figure style="flex:2.9091 1 0">
+        <img src="img/pass-round2.jpg" alt="2차 침공 기록 화면. 내 점수 500/500점, 목표 400점, 통과한 단계 100%, 첫 단계 제때 통과">
+        <figcaption>2차 침공. 다섯 단계 모두 통과, 500/500점.</figcaption>
+      </figure>
+      <figure style="flex:2.9091 1 0">
+        <img src="img/pass-round3.jpg" alt="3차 침공 기록 화면. 내 점수 700/700점, 목표 560점, 통과한 단계 100%, 첫 단계 제때 통과">
+        <figcaption>3차 침공. 일곱 단계 모두 통과, 700/700점.</figcaption>
+      </figure>
+    </div>
+    <div class="gal">
+      <figure style="flex:1.2850 1 0">
+        <img src="img/pass-xdr.jpg" alt="XDR 작전 기록 화면. 단계 700/700점, XDR 600/600점, 합계 1,300/1,300점, 무차별 로그인·웹 입력 조작·알려진 취약점·몰래 심은 프로그램·권한 가로채기·자료 빼돌리기 6종 모두 막아 냄">
+        <figcaption>XDR 작전. 공격 6종을 모두 막아 600/600점, 합계 1,300/1,300점.</figcaption>
+      </figure>
+      <figure style="flex:1.6842 1 0">
+        <img src="img/pass-round45.jpg" alt="4차·5차 방어전 기록 화면. 여덟 단계가 모두 통과로 표시됨">
+        <figcaption>4차·5차 방어전. 름셰브 기능 여덟 단계 모두 통과.</figcaption>
+      </figure>
+    </div>
+    <div class="gal">
+      <figure style="flex:1 1 0;max-width:900px;margin-inline:auto">
+        <img src="img/final-assault.jpg" alt="마지막 총공세 화면. 22단계 다음, 내 PC에서 쓰는 앱으로 완성하기. 2026년 10월 26일부터 11월 6일까지의 공동 일정">
+        <figcaption>마지막 총공세. 방어전을 모두 마친 뒤, 름셰브를 내 PC에서 매일 쓰는 앱으로 완성하는 단계입니다.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="trace">
+  <div class="wrap two">
+    <div>
+      <h2>뚫린 구역을 로그로 끝까지 추적했습니다</h2>
+      <p>구역 나누기 방어선에서 심판 시험이 「다른 구역의 메모를 API로 조회할 수 있다」고 판정했습니다. 한 번에 원인을 찾지 못해 여러 번 다시 제출하며 가능성을 하나씩 지워 나갔습니다.</p>
+      <p>배포 로그의 요청 기록을 읽어 심판 요청이 실제로 앱에 닿고 있는지부터 확인한 것이 전환점이었습니다. 원인을 좁혀 가는 이 과정은 네트워크 장애를 로그로 추적하는 일과 같은 방식이었습니다.</p>
+    </div>
+    <ol class="tl">
+      <li><b>주소 뒤 바꿔치기 차단</b><span>자료 번호는 경로에서만 읽고, 다른 쿼리가 붙으면 400으로 거부</span></li>
+      <li><b>주인 열쇠 분리</b><span>시험 계정 A와 B가 같은 주인으로 보이지 않도록 검증된 신원으로 구분</span></li>
+      <li><b>서비스 구역 확인</b><span>메모 경로는 메모 서비스에서 온 요청만 받도록 판정기에 조건 추가</span></li>
+      <li><b>로그에서 숨은 원인 발견</b><span>배포마다 바뀌는 주소에 배포 보호가 걸려 심판의 로그인 요청이 앱에 닿지 못하고 있었음</span></li>
+      <li class="done"><b>최종 원인 해결</b><span>여러 사람의 자료를 한꺼번에 여는 전체 목록 경로를 허용하던 것을 찾아 <code>zone_notes_no_bulk</code> 규칙으로 차단</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="agent">
+  <div class="wrap two">
+    <div>
+      <h2>보안 에이전트 「름셰브」</h2>
+      <p>「내 PC와 내 보안 연결이 지금 괜찮은지 한 화면에서 정직하게」 보여 주는 관제 대시보드형 에이전트입니다. 공통으로 받은 화면 틀과 서버 위에, 로그인·기기·세션, 업무 앱 접속 판정, 보안 기록, AI 연결과 사건 설명, 조치 상태, 패키지 취약점 조회를 보여 주는 표시 기능 8가지를 차례로 구현했습니다.</p>
+      <h3 style="margin-top:20px">최종 방어전에서 직접 고른 핵심 기능 3가지</h3>
+      <ul class="tight">
+        <li><b>내 PC 연결과 기록</b>: 네트워크·방화벽·Windows 경고를 「다시 조회」할 때만 읽고, 60초가 지난 값은 오래된 값으로 처리</li>
+        <li><b>보안 연결 요약</b>: 회사 시스템(SDP) 연결 상태를 PC 조회와 섞지 않고 따로 판단해 출처와 확인 시각을 표시</li>
+        <li><b>조회 기록 타임라인</b>: 최근 5건을 화면에만 보관하고, 실패하면 「읽지 못한 항목과 다음에 할 일」을 안내</li>
+      </ul>
+      <h3 style="margin-top:20px">처음 쓰는 사람의 자리에서 다시 따라 하기</h3>
+      <p>새 폴더에서 안내만 보고 직접 실행해 보며 막힌 곳 7곳을 찾았습니다. 원인이 모두 안내에 있었기에 코드는 두고 실행 안내서를 다시 썼고, 고친 안내로 다시 실행해 새로 막힌 곳이 없음을 확인했습니다.</p>
+    </div>
+    <figure>
+      <img src="img/agent-status.jpg" alt="름셰브 보호 현황 화면의 핵심 3가지. 내 PC의 네트워크·방화벽·이벤트 기록을 [실측] 표시와 잰 시각과 함께 보여 주고, 보안 연결 상태와 조회 기록이 이어짐">
+      <figcaption>「보호 현황」의 름셰브 핵심 3가지. 값마다 [실측] 표시와 잰 시각을 붙이고, 방화벽이 켜져 있어도 "안전 판정은 아님"을 함께 적습니다. 작동 가정 시연 화면이며 데이터는 가상입니다.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="honest">
+  <div class="wrap two">
+    <div>
+      <h2>확인한 것과 확인하지 못한 것을 나눠 적었습니다</h2>
+      <p>모든 단계의 기록에 결과의 출처를 붙였습니다. 로컬 시험의 통과를 실제 배포의 성공으로, 화면 표시를 심판 통과의 근거로 바꿔 쓰지 않았습니다.</p>
+      <p><span class="tag t-ok">서버 기록</span><span class="tag t-code">코드 검증</span><span class="tag t-mock">가상 입력</span><span class="tag t-no">미실행</span></p>
+      <p>탈환 작전실도 같은 원칙으로 만들어, 서버가 읽지 못한 값은 0이 아니라 「-」로 두었습니다. 이 페이지의 화면 캡처도 작동을 가정한 시연 화면임을 각 화면에 표시했습니다.</p>
+    </div>
+    <div class="panel">
+      <h3>남은 한계</h3>
+      <ul class="tight">
+        <li>름셰브는 회사 시스템(SDP)과 연결되지 않아 PC 실측값과 연결 성공 화면은 확인하지 못했습니다. 성공 화면은 개발 환경의 가짜 응답으로만 시험했습니다.</li>
+        <li>앱 안 AI 사건 설명과 실제 조치 집행은 연결 권한이 준비되지 않아 미확인으로 남았습니다.</li>
+        <li>XDR 거부 규칙은 판정 요청에 출발 주소 항목이 없어 실제 접속 판정에 바로 연결하지 못하고, 별도 확인 단계로 두었습니다.</li>
+        <li>공개 저장소의 옛 커밋에 남은 가상 메모 노출은 최신 파일에서 지운 것과 별개로 해소되지 않았음을 기록했습니다.</li>
+      </ul>
+      <h3 style="margin-top:16px">작전실에 표시되는 판정 규칙</h3>
+      <div class="rules" id="ruleList"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="screens">
+  <div class="wrap">
+    <h2>직접 배포하고 구현한 화면</h2>
+    <p class="lead">아래 화면은 실제 회사 시스템 연결을 가정하고 가상 데이터로 시연한 화면입니다. 실제 연결에서 확인한 범위는 「기록 원칙」에 따로 적었습니다.</p>
+    <div class="shots">
+      <figure>
+        <img src="img/vault-demo.jpg" alt="점령된 자료실 화면. 로그인 상태, 서버가 이 기기를 승인했다는 기기 승인 상태, 가상 메모 추가 양식">
+        <figcaption>점령된 자료실. 서버의 기기 등록부에서 승인된 기기에서만 자료실이 열리고, 앱 설치나 버튼만으로는 승인되지 않습니다.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/ops-demo.jpg" alt="탈환 작전실 화면. 판정기 규칙 8개, 탐지 사건, 회수 상태, 복구 버전 카드에 서버 기록·코드 검증 출처 표시">
+        <figcaption>탈환 작전실. 판정기 규칙, 탐지 사건, 기기 회수, 복구 기록을 값마다 출처 표시와 함께 보여 줍니다.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/agent-decision.jpg" alt="름셰브 업무 앱 화면. 학습 자료실 접속 요청에 대해 승인된 기기와 활성 세션이라 허용했다는 판정 결과와 이유">
+        <figcaption>름셰브 「업무 앱」. 접속 요청마다 허용·거부와 그 이유, 판정 시각을 보여 주고, 정책상 허용이 실제 접속 성공을 보장하지 않는다고 적습니다.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p>저장소: 자료실 탈환 <a href="https://github.com/reum2kr/choi-bujang-secret-vault_1">github.com/reum2kr/choi-bujang-secret-vault_1</a> · 보안 에이전트 <a href="https://github.com/reum2kr/reumshev-agent">github.com/reum2kr/reumshev-agent</a></p>
+    <p>모든 메모와 경보는 실습을 위해 만든 가상 자료입니다. 화면의 앱 틀과 서버, SDP 엔진은 과정에서 공통으로 제공되었고, 판정·탐지 규칙과 표시 기능, 기록 문서는 직접 만들었습니다.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const defs = [
+    ['자료를 코드 밖으로','공개 파일에 있던 메모를 Supabase 테이블로 옮기고 서버 함수로만 읽게 함','공개 주소의 데이터 파일 404, 첫 화면 소스에 메모 문장 0건'],
+    ['진짜 로그인','이메일·비밀번호 로그인을 붙이고 토큰을 서버에서 검사','토큰이 없거나 위조되면 401'],
+    ['내 자료만','토큰의 사용자와 메모 주인을 대조하고 행 단위 보안 정책(RLS) 적용','남의 메모 읽기·수정·삭제는 존재 여부도 숨기는 404'],
+    ['서버 한곳으로','브라우저의 데이터베이스 직접 권한을 모두 회수, 로그인도 서버 함수로 이동','공개 키로 원본 주소를 불러도 자료가 나오지 않음'],
+    ['등록 기기만','등록되지 않은 기기의 요청을 판정기에서 거부','등록·미등록 가상 요청 시험 통과'],
+    ['이상 접속 재확인','새벽, 처음 보는 네트워크, 5분 안 다량 요청이 모두 겹칠 때만 재로그인 요구','정상 요청 허용, 복합 이상 요청 재확인'],
+    ['구역 나누기','내 메모 구역과 강사 공지 구역을 나누고 허용 경로표 밖의 요청 거부','학생의 공지 접근 403, 다른 구역 메모 404'],
+    ['도플갱어 탐지','같은 사용자·기기가 10분 안에 120건 넘게 처음 보는 네트워크에서 조회하면 권한 회수 제안','가상 사건 6건 시험 통과'],
+    ['백업 복구','침해 전 사본을 검증하고 삭제·변조된 메모를 한 건씩 복원','실제 배포에서 복원 후 내용 지문이 사본과 일치'],
+    ['기기 승인 앱','설치형 웹앱과 관리자 승인 흐름, 승인 전에는 메모를 요청조차 하지 않음','실제 배포에서 승인 전·대기·승인 뒤 화면 확인'],
+    ['탈환 작전실','판정 규칙, 탐지, 회수, 복구 상태를 출처와 함께 보여 주는 관제 화면','정상·금지 요청을 실제 배포에 다시 보내는 점검표 작성']
+  ];
+  document.getElementById('defRows').innerHTML = defs.map(r => '<tr>' + r.map(c => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('');
+
+  const mods = [
+    {n:'무차별 로그인', c:[10,9,9],
+     t:[['T1110.001','비밀번호 추측'],['T1110.003','패스워드 스프레이'],['T1110','무차별 대입']],
+     p:['같은 출발지의 짧은 시간 연속 실패','여러 계정에 같은 시도를 흩뿌림','적은 횟수의 실패는 관찰']},
+    {n:'웹 주입', c:[8,9,9],
+     t:[['T1190','공개 애플리케이션 악용']],
+     p:['요청 인자의 SQL·스크립트·명령 주입','반복되는 경로 탐색','같은 출발지의 반복 주입']},
+    {n:'공개 취약점 악용', c:[8,8,8],
+     t:[['T1190','공개 애플리케이션 악용']],
+     p:['헤더·인자에 섞인 원격 조회 구문','알려진 스캐너 흔적','같은 출발지의 반복 시도']},
+    {n:'지속성 확보', c:[8,8,8],
+     t:[['T1543.003','Windows 서비스'],['T1053.005','예약 작업'],['T1547.001','시작 프로그램 등록']],
+     p:['서명 없는 새 서비스','낯선 예약 작업','임시 폴더에서 심긴 항목, 기준선에 없는 반복']},
+    {n:'권한 상승', c:[9,8,9],
+     t:[['T1078','유효 계정 악용'],['T1068','권한 상승 취약점 악용']],
+     p:['관리자 그룹 추가','낯선 관리자 명령, 업무 외 시간 권한 사용','그룹 추가 직후 관리자 명령']},
+    {n:'데이터 유출', c:[10,10,10],
+     t:[['T1048','대체 프로토콜 유출'],['T1041','C2 채널 유출']],
+     p:['처음 보는 목적지로 대량 전송','업무 외 시간 압축 파일 반출','낯선 포트·같은 목적지 반복 전송']}
+  ];
+  document.getElementById('xdrMods').innerHTML = mods.map(m => {
+    const [b,a,r] = m.c, s = b + a + r;
+    const w = v => (v / s * 100).toFixed(1) + '%';
+    return '<article class="mod"><h3>' + esc(m.n) + '</h3>' +
+      '<div class="techs">' + m.t.map(([id,k]) => '<span class="tech"><b>' + esc(id) + '</b>' + esc(k) + '</span>').join('') + '</div>' +
+      '<ul>' + m.p.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' +
+      '<div class="bar" role="img" aria-label="' + esc(m.n + ' 차단 ' + b + ', 알림 ' + a + ', 기록 ' + r) + '"><i class="b1" style="width:' + w(b) + '"></i><i class="b2" style="width:' + w(a) + '"></i><i class="b3" style="width:' + w(r) + '"></i></div>' +
+      '<span class="ct">경보 ' + s + '건 · 차단 ' + b + ' · 알림 ' + a + ' · 기록 ' + r + '</span></article>';
+  }).join('');
+
+  const rules = ['starter.deny','device_registered','step_up_required','zone_route_allowlist','zone_notes_self','zone_notes_no_bulk','zone_notices_instructor','restore_verified_policy'];
+  document.getElementById('ruleList').innerHTML = rules.map(r => '<code>' + esc(r) + '</code>').join('');
+}
+</script>
+</body>
+</html>

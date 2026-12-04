@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Nook 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a small invite-only app for friends, shown to a hiring team; warm, cozy, but security-minded
+   IDEA a cozy nook on a snowy evening: cream paper, cocoa ink, peach and sage accents, rounded cards like notes on a fridge
+   PICTURE real app screens framed like polaroid-ish cards; the access table as the centrepiece of the security part
+   COLOUR cream #fbf6ef, card #fffdf9, cocoa #3a2b2b, peach #d9826b, sage #5f8f5c; night is warm brown-black #1d1817
+   TYPE Gowun Dodum for titles, Noto Sans KR for text
+   LAYOUT laptop: title left, phone screen right; sections stack full width; phone: everything stacks */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf6ef,#1d1817);--alt:light-dark(#f4ece1,#251f1d);--card:light-dark(#fffdf9,#2b2422);
+--ink:light-dark(#3a2b2b,#f1e8e0);--soft:light-dark(#76625c,#bcaaa2);--line:light-dark(#e6d9ca,#3d3431);
+--peach:light-dark(#c8664c,#f0a58e);--peachbg:light-dark(#fbe3d9,#4a2f28);--sage:light-dark(#4f7d4c,#9cc79a);--sagebg:light-dark(#e3efdf,#28392a);
+--no:light-dark(#b0473a,#f29b8d);--nobg:light-dark(#fbe1dc,#47292a);--ok:light-dark(#3f7a3c,#9cd69a);--okbg:light-dark(#e1f0dc,#263a27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.8 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3{font-family:"Gowun Dodum","Noto Sans KR",sans-serif;font-weight:400;letter-spacing:-.01em;line-height:1.3;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(25px,3.2vw,34px);margin-bottom:12px}
+h3{font-size:20px;margin-bottom:8px}
+p{margin:0 0 12px}
+b,strong{font-weight:700}
+a{color:var(--peach)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,80px);padding-inline:max(5vw,16px)}
+.alt{background:var(--alt)}
+.lead{color:var(--soft);font-size:17px}
+.eyebrow{display:inline-block;font-size:14px;font-weight:700;color:var(--peach);background:var(--peachbg);border-radius:999px;padding:3px 12px;margin-bottom:12px}
+
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;min-height:56px}
+nav b{margin-right:auto;font-family:"Gowun Dodum",sans-serif;font-weight:400;font-size:18px}
+nav a{color:var(--ink);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--peach)}
+
+header{background:radial-gradient(circle at 12% 20%,var(--peachbg) 0 2px,transparent 3px) 0 0/46px 46px,var(--bg)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1 span{color:var(--peach)}
+.who{color:var(--soft);font-size:14.5px;margin-top:18px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-block;padding:11px 20px;border-radius:999px;background:var(--peach);color:light-dark(#fff,#1d1817);font-weight:700;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.phone{margin:0;justify-self:center;width:100%}
+.phone img{width:100%;display:block;border-radius:18px;box-shadow:0 4px 14px rgba(58,43,43,.12)}
+.phone figcaption{text-align:center;padding-left:0;margin-top:14px;color:var(--ink)}
+.phone figcaption::before{position:static;margin-right:6px}
+
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(28px,4vw,44px)}
+@media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.fig strong{display:block;font-family:"Gowun Dodum",sans-serif;font-weight:400;font-size:clamp(30px,3.6vw,40px);line-height:1.1;color:var(--peach)}
+.fig:nth-child(2) strong{color:var(--sage)}
+.fig span{display:block;color:var(--soft);font-size:14.5px;margin-top:6px;line-height:1.5}
+
+.zone{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2.4vw,26px);margin-top:24px}
+.zone-head h3{font-size:22px;margin-bottom:12px}
+.zone-head .amp{color:var(--soft)}
+.chips{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{background:var(--alt);border-radius:999px;padding:4px 12px;font-size:14.5px;line-height:1.5}
+.gallery{display:flex;gap:14px;align-items:flex-start}
+.gallery+.gallery{margin-top:16px}
+.gallery .shot img{width:100%;height:auto}
+@media(max-width:700px){.gallery{flex-direction:column}.gallery>.shot{flex:none!important;width:100%}}
+.zone figcaption{font-size:14px;margin-top:6px}
+.why{margin-top:28px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--peach);border-radius:18px;padding:18px 22px}
+.why p{margin:0;font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:960px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.grid2,.grid4{grid-template-columns:minmax(0,1fr)}}
+.rows{display:grid;gap:12px}
+.rows>.card{display:grid;grid-template-columns:190px minmax(0,1fr);gap:4px 24px;align-items:baseline;padding:18px 24px}
+.rows>.card h3,.rows>.card b{margin:0}
+.rows>.card p{margin:0}
+@media(max-width:700px){.rows>.card{grid-template-columns:minmax(0,1fr)}}
+ul.dots{margin:0;padding-left:1.1em}
+ul.dots li{margin-bottom:6px}
+ul.dots li:last-child{margin-bottom:0}
+
+.space{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:36px}
+.space+.space{margin-top:56px}
+@media(max-width:860px){.space{grid-template-columns:minmax(0,1fr)}}
+.space .tag{font-size:28px;line-height:1}
+.shots{display:grid;gap:14px}
+.shots.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:560px){.shots.two{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0}
+.shot img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+figcaption{color:var(--soft);font-size:14.5px;margin-top:8px;line-height:1.6;padding-left:18px;position:relative}
+figcaption::before{content:"▶";position:absolute;left:0;top:.2em;font-size:.72em;color:var(--peach)}
+.masked{font-size:13.5px;color:var(--soft);margin-top:10px}
+
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+@media(max-width:700px){.pair{grid-template-columns:minmax(0,1fr)}}
+.keep{background:var(--sagebg);border:none}
+.block{background:var(--peachbg);border:none}
+.keep h3{color:var(--sage)}.block h3{color:var(--peach)}
+
+.principle b{display:block;font-family:"Gowun Dodum",sans-serif;font-weight:400;font-size:19px;margin-bottom:6px;color:var(--peach)}
+.principle p{margin:0;font-size:15.5px;line-height:1.7}
+
+.scroll{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:15.5px;min-width:520px}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+th{font-size:14px;color:var(--soft);font-weight:700;background:var(--alt)}
+td.c,th.c{text-align:center}
+.ok,.no,.mask{display:inline-block;min-width:52px;text-align:center;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:700}
+.ok{color:var(--ok);background:var(--okbg)}
+.no{color:var(--no);background:var(--nobg)}
+.mask{color:var(--soft);background:var(--alt)}
+.small{font-size:14.5px;color:var(--soft);margin-top:10px}
+
+.timeline{list-style:none;margin:26px 0 0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.timeline li{position:relative;padding-left:40px;margin-bottom:22px}
+.timeline li:last-child{margin-bottom:0}
+.timeline li::before{content:"";position:absolute;left:4px;top:7px;width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid var(--peach)}
+.timeline li.now::before{background:var(--sage);border-color:var(--sage)}
+.timeline .when{display:block;font-size:14px;font-weight:700;color:var(--peach)}
+.timeline li.now .when{color:var(--sage)}
+.timeline h3{font-size:19px;margin:2px 0 4px}
+.timeline p{margin:0;color:var(--soft)}
+
+.after h3{font-size:18px}
+.after p{margin:0;font-size:15.5px;line-height:1.7;color:var(--soft)}
+.after .lock{display:block;margin-top:8px;font-size:14px;color:var(--sage);font-weight:700}
+
+.ai{background:light-dark(#e8eef7,#232a36);border:none}
+.me{background:var(--peachbg);border:none}
+.ai h3{color:light-dark(#3b5b8c,#a9c2ec)}.me h3{color:var(--peach)}
+
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14.5px}
+footer p{margin:0 0 10px}
+</style>
+</head>
+<body>
+<nav aria-label="섹션">
+  <div class="wrap">
+    <b>장아름 · Our Nook</b>
+    <a href="#spaces">공간</a>
+    <a href="#security">보안 설계</a>
+    <a href="#verify">점검</a>
+    <a href="#network">네트워크</a>
+    <a href="#journey">과정</a>
+    <a href="#after">제출 이후</a>
+    <a href="#ai">AI와 나</a>
+  </div>
+</nav>
+
+<header class="band">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>초대받은 사람만 들어오는<br><span>우리만의 아늑한 공간</span></h1>
+        <p class="lead" style="margin-top:18px">소중한 사람들과 일상을 나누며 마음 근력을 키우는 웹앱입니다.<br>초대코드가 있어야 가입하고, 볼 수 있는 범위는 서버가 정합니다.<br>최종 제출 뒤에도 계속 고쳐, 지금도 동료들이 쓰고 있습니다.</p>
+        <div class="btns">
+          <a class="btn" href="https://our-nook-five.vercel.app" target="_blank" rel="noopener">게스트로 둘러보기</a>
+          <a class="btn ghost" href="#security">보안 설계 보기</a>
+        </div>
+        <p class="who">K-뉴딜 아카데미 SKT ALEPH 1기 · 나의 앱 프로젝트 · 개인 수행<br>2026.10.19 최종 제출 · 이후 계속 개선 · React · TypeScript · Supabase · Vercel</p>
+      </div>
+      <figure class="phone">
+        <img src="img/plaza-guest.jpg" alt="게스트로 들어온 광장 화면. 눈 덮인 광장 가운데에 '게스트 (게스트)' 이름표를 단 캐릭터가 서 있고, 주변에 이글루 네 개와 아래에 채팅 입력칸이 있음">
+        <figcaption>게스트로 들어온 광장 화면.<br>이름 뒤에 (게스트)가 붙고, 광장 걷기와 채팅만 할 수 있습니다.</figcaption>
+      </figure>
+    </div>
+    <div class="figs">
+      <div class="fig"><strong>20명</strong><span>과정을 마친 뒤에도<br>계속 쓰고 있는 동료</span></div>
+      <div class="fig"><strong>72회</strong><span>최종 제출 후 15일 동안<br>수정·배포</span></div>
+      <div class="fig"><strong>3단계</strong><span>회원 · 게스트 · 외부인<br>권한 분리</span></div>
+      <div class="fig"><strong>30명</strong><span>광장·게임에서<br>함께 움직이는 최대 인원</span></div>
+    </div>
+    <div class="why">
+      <span class="eyebrow">WHY</span>
+      <p>ALEPH 과정에서 매일 아침과 오후, 스스로를 돌아보며 기록하는 리추얼을 하면서 느낀 바가 컸습니다.<br>과정이 끝나도 동료들과 내면소통을 이어 갈 수 있는 작은 공간을 만들고자 했습니다.<br>지금도 과정을 마친 동료 20명이 이곳을 쓰고 있습니다.</p>
+    </div>
+  </div>
+</header>
+
+<section class="band alt" id="spaces">
+  <div class="wrap">
+    <span class="eyebrow">NOW</span>
+    <h2>Our Nook은 세 공간으로 나뉩니다</h2>
+    <p class="lead">광장에서 만나고, 겨울 게임에서 함께 놀고, 나의 모임에서 우리끼리 기록을 남깁니다.</p>
+
+    <div class="zone">
+      <div class="zone-head">
+        <h3><span aria-hidden="true">🏔</span> 광장 <span class="amp">·</span> <span aria-hidden="true">🎮</span> 겨울 게임</h3>
+        <ul class="chips">
+          <li>최대 30명 실시간 걷기</li><li>머리 위 채팅 말풍선</li><li>3분 멈추면 '자리비움'</li><li>이글루로 게임 입장</li>
+          <li>눈 굴려 눈사람 쌓기·꾸미기</li><li>대표 눈사람 '마을 이장님'</li><li>눈싸움</li><li>깃발 뺏기·얼음 땅따먹기 (제출 이후)</li><li>방마다 보이스 채팅 (최대 10명, 녹음 없음)</li><li>휴대폰 조이스틱</li>
+        </ul>
+      </div>
+      <div class="gallery g3">
+        <figure class="shot" style="flex:1.6106 1 0"><img src="img/plaza.jpg" alt="컴퓨터로 본 광장. 눈 덮인 길과 리프트 사이에 이글루 네 개(눈사람 만들기, 눈싸움, 깃발 뺏기, 얼음 땅따먹기)가 있고, 아래에 채팅 입력칸"><figcaption>광장. 이글루 네 곳으로 각 게임에 들어갑니다.</figcaption></figure>
+        <figure class="shot" style="flex:1.7249 1 0"><img src="img/village.jpg" alt="눈사람 만들기 마을. 나무 사이에 친구들이 만든 눈사람 수십 개가 모자와 목도리를 하고 서 있음"><figcaption>친구들이 만든 눈사람으로 가득 찬 마을.</figcaption></figure>
+        <figure class="shot" style="flex:1.6667 1 0"><img src="img/decorate.jpg" alt="내 눈사람 꾸미기 창. 모자·목도리·눈·코·팔·장식을 고르는 버튼과 털모자에 초록 목도리를 한 눈사람"><figcaption>내 눈사람 꾸미기.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="zone">
+      <div class="zone-head">
+        <h3><span aria-hidden="true">🏠</span> 나의 모임</h3>
+        <ul class="chips">
+          <li>모임 사진 배너</li><li>초대코드로 친구 초대</li><li>사진·글 기록, 7일 모아보기</li><li>투표·약속 잡기</li><li>캘린더</li><li>단체 채팅·개인 메시지</li><li>칭찬 낙서장 (익명 가능)</li><li>앱을 닫아도 오는 푸시 알림</li>
+        </ul>
+      </div>
+      <div class="gallery g2">
+        <figure class="shot" style="flex:2.6393 1 0"><img src="img/room-banner.jpg" alt="모임 첫 화면. 비공개 모임 표시, 16명이 함께하고 있다는 안내, 함께한 지 56일째, 친구 초대하기와 모임 설정 버튼, 오른쪽에 모임 사진"><figcaption>모임 첫 화면. 멤버 누구나 모임 사진을 바꿀 수 있습니다.</figcaption></figure>
+        <figure class="shot" style="flex:2.6337 1 0"><img src="img/calendar.jpg" alt="약속 캘린더. 2026년 12월 달력과 12월 19일 송년회 약속 카드"><figcaption>약속 캘린더.</figcaption></figure>
+      </div>
+      <div class="gallery g3">
+        <figure class="shot" style="flex:1.3494 1 0"><img src="img/poll.jpg" alt="투표·약속 잡기 화면. 사진 세 장이 붙은 투표와 선택지별 투표 수, 댓글 입력칸"><figcaption>투표·약속 잡기. 사진과 댓글을 붙입니다.</figcaption></figure>
+        <figure class="shot" style="flex:1.1612 1 0"><img src="img/chat.jpg" alt="채팅 화면. 왼쪽에 단체·개인 대화 목록, 오른쪽에 단체 채팅방과 답장·공감 이모지"><figcaption>단체·개인 채팅. 답장과 공감 이모지를 남깁니다.</figcaption></figure>
+        <figure class="shot" style="flex:1.0911 1 0"><img src="img/praise.jpg" alt="셀프 칭찬 낙서장. 위에 쪽지 쓰는 칸, 아래에 색색의 포스트잇 칭찬 쪽지 여덟 장"><figcaption>칭찬 낙서장. 익명으로도 붙일 수 있습니다.</figcaption></figure>
+      </div>
+    </div>
+    <p class="masked">화면 속 친구 닉네임·사진·연락처와 모임 이름은 가렸습니다.</p>
+  </div>
+</section>
+
+<section class="band" id="security">
+  <div class="wrap">
+    <span class="eyebrow">SECURITY</span>
+    <h2>무엇을 지키고, 무엇을 막아야 할지부터 정했습니다</h2>
+    <p class="lead">친구들끼리만 쓰는 공간이라, 모임 밖 사람이 들어오거나 엿보는 일을 가장 먼저 막아야 했습니다.</p>
+    <div class="pair">
+      <div class="card keep">
+        <h3>지켜야 할 것</h3>
+        <ul class="dots">
+          <li>모임의 글 · 사진 · 댓글 · 약속</li>
+          <li>두 사람만 보는 개인 메시지</li>
+          <li>익명 칭찬 쪽지를 쓴 사람</li>
+          <li>서버 관리자 키 · 알림 서명 키</li>
+        </ul>
+      </div>
+      <div class="card block">
+        <h3>막아야 할 위협</h3>
+        <ul class="dots">
+          <li>초대 없이 가입해 들어오기</li>
+          <li>남의 모임 · 메시지 엿보기</li>
+          <li>남의 이름으로 글 쓰기 (사칭)</li>
+          <li>실시간 채널 몰래 듣기 · 도배</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:44px">네 가지 설계 원칙</h3>
+    <div class="rows" style="margin-top:14px">
+      <div class="card principle"><b>① 판단은 서버가</b><p>버튼을 숨기는 것으로 끝내지 않고, 데이터베이스 정책(RLS)과 서버 함수가 권한을 검사합니다.</p></div>
+      <div class="card principle"><b>② 최소 권한</b><p>회원 · 게스트 · 외부인 세 단계로 나눠 필요한 만큼만 엽니다.</p></div>
+      <div class="card principle"><b>③ 겹겹이 막기</b><p>기존 허용 규칙 위에 '회원이어야 함'이라는 제한 규칙을 한 겹 더 겁니다.</p></div>
+      <div class="card principle"><b>④ 비밀은 밖으로</b><p>관리자 키는 코드와 GitHub에 넣지 않고, 화면에는 공개용 키만 씁니다.</p></div>
+    </div>
+
+    <h3 style="margin-top:44px">누가 무엇을 할 수 있나</h3>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>할 수 있는 일</th><th class="c">회원</th><th class="c">게스트</th><th class="c">외부인</th></tr></thead>
+        <tbody>
+          <tr><td>광장 걷기 · 광장 채팅</td><td class="c"><span class="ok">가능</span></td><td class="c"><span class="ok">가능</span></td><td class="c"><span class="no">차단</span></td></tr>
+          <tr><td>광장 방명록 · 게임 · 보이스</td><td class="c"><span class="ok">가능</span></td><td class="c"><span class="no">차단</span></td><td class="c"><span class="no">차단</span></td></tr>
+          <tr><td>남의 모임 글 · 사진 · 메시지</td><td class="c"><span class="no">차단</span></td><td class="c"><span class="no">차단</span></td><td class="c"><span class="no">차단</span></td></tr>
+          <tr><td>새 모임 만들기 (초대 우회)</td><td class="c"><span class="ok">가능</span></td><td class="c"><span class="no">차단</span></td><td class="c"><span class="no">차단</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">회원은 모임이 1곳 이상 있는 계정입니다.<br>게스트는 '게스트로 둘러보기'로 들어온 사람이나 모임이 하나도 없는 계정이고, 외부인은 로그인하지 않은 사람입니다.</p>
+
+    <h3 style="margin-top:44px">놓치기 쉬운 세 곳도 막았습니다</h3>
+    <div class="rows" style="margin-top:14px">
+      <div class="card"><h3>실시간 채널</h3><p style="margin:0">공개 채널 접속을 끄고 모든 채널을 비공개로 바꿨습니다.<br>게스트는 광장 두 채널만, 게임과 보이스는 회원만 들어옵니다.</p></div>
+      <div class="card"><h3>익명 쪽지</h3><p style="margin:0">쪽지 표를 직접 읽지 못하게 막았습니다.<br>쓴 사람을 가려 주는 서버 함수로만 읽어서, 개발자 도구로 열어도 보이지 않습니다.</p></div>
+      <div class="card"><h3>푸시 알림</h3><p style="margin:0">서버가 실제로 있는 글인지, 보낸 사람이 본인인지, 방금 쓴 글인지 확인한 뒤에만 보냅니다.<br>그래서 가짜 알림을 보낼 수 없습니다.</p></div>
+    </div>
+    <p class="small">글쓴이와 시간은 서버가 정하고, 칭찬 쪽지는 1분에 8개까지로 막는 등 도배도 제한했습니다.</p>
+  </div>
+</section>
+
+<section class="band alt" id="verify">
+  <div class="wrap">
+    <span class="eyebrow">VERIFIED</span>
+    <h2>모임 밖 계정으로 직접 뚫어 보며 확인했습니다</h2>
+    <p class="lead">계정별로 데이터베이스 정책을 시험하고, 실제 사이트에도 게스트와 모임 없는 계정으로 들어가 화면과 서버 응답을 확인했습니다.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>시도</th><th class="c">결과</th></tr></thead>
+        <tbody>
+          <tr><td>모임 없는 계정으로 남의 모임 글 읽기</td><td class="c"><span class="no">차단</span></td></tr>
+          <tr><td>게스트로 보이스 · 눈싸움 채널 들어가기</td><td class="c"><span class="no">차단</span></td></tr>
+          <tr><td>남의 아이디로 쪽지 · 메시지 쓰기</td><td class="c"><span class="no">차단</span></td></tr>
+          <tr><td>남의 알림 채널 · 알림 받을 기기 보기</td><td class="c"><span class="no">차단</span></td></tr>
+          <tr><td>익명 쪽지를 쓴 사람 알아내기</td><td class="c"><span class="mask">가려짐</span></td></tr>
+          <tr><td>모임을 새로 만들어 초대 우회하기</td><td class="c"><span class="no">차단</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="shot" style="margin-top:22px">
+      <img src="img/policies.jpg" alt="Supabase에서 조회한 실시간 채널 정책 목록. 회원 전용 제한 정책과 광장 채널 허용 정책이 줄지어 있음">
+      <figcaption>실시간 채널에 건 정책 목록. 회원 전용 제한 규칙과 광장 두 채널 허용 규칙이 함께 걸려 있습니다.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="network">
+  <div class="wrap">
+    <span class="eyebrow">NETWORK</span>
+    <h2>연결은 끊기지 않게, 트래픽은 넘치지 않게 다뤘습니다</h2>
+    <p class="lead">광장과 게임은 친구들의 위치와 채팅을 실시간 채널로 주고받습니다.<br>무료 요금제 안에서 30명이 함께 움직여도 버티도록 연결 방식을 직접 조정했습니다.</p>
+    <div class="rows" style="margin-top:22px">
+      <div class="card"><h3>신호 간격 자동 조절</h3><p>실시간 서버는 '보낸 메시지 × 받는 사람 수'로 사용량을 셉니다.<br>그래서 사람이 늘수록 위치 신호 간격을 0.2초에서 1.5초까지 늘려, 1초 100메시지 한도를 넘지 않게 했습니다.<br>멈춘 위치는 마지막에 한 번 더 보내서 화면이 어긋나지 않게 했습니다.</p></div>
+      <div class="card"><h3>끊기면 스스로 다시 연결</h3><p>10초 동안 응답이 없으면 연결 상태를 다시 확인합니다.<br>끊기면 1초, 2초, 4초, 최대 8초 간격으로 다시 붙고, 접속자 등록이 실패하면 세 번까지 다시 시도합니다.</p></div>
+      <div class="card"><h3>공간마다 채널 분리</h3><p>광장, 눈사람 마을, 눈싸움 경기장, 보이스 채팅이 각각 다른 채널을 씁니다.<br>게임 방을 새로 만들면 방 코드가 붙은 채널이 따로 생겨, 방끼리 신호가 섞이지 않습니다.</p></div>
+      <div class="card"><h3>보이스는 기기끼리 직접</h3><p>보이스 채팅은 서버를 거치지 않고 기기끼리 직접 연결합니다(WebRTC).<br>한 방에 최대 10명이고, 녹음이나 저장은 하지 않습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="journey">
+  <div class="wrap">
+    <span class="eyebrow">JOURNEY</span>
+    <h2>친구들이 실제로 써 보면서 고쳐 나갔습니다</h2>
+    <ol class="timeline">
+      <li><span class="when">2026.10.11</span><h3>중간 점검 1차 제출</h3><p>첫 버전을 배포해 제출했습니다.</p></li>
+      <li><span class="when">3일 실사용 테스트</span><h3>친구들이 직접 써 보고 피드백</h3><p>알림, 개인 메시지, 캘린더, 사진 확대, 미니 채팅을 더했습니다.</p></li>
+      <li><span class="when">중간 점검 2차</span><h3>"제출 글은 핵심만" 피드백</h3><p>칸마다 3~5줄로 줄이고, 자세한 내용은 보고서에 표로 정리했습니다.</p></li>
+      <li><span class="when">2026.10.19</span><h3>최종 제출</h3><p>접속 방식을 '초대받은 사람만'으로 바꾸고, 겨울 게임·보이스 채팅·칭찬 낙서장·푸시 알림을 더했습니다.</p></li>
+      <li><span class="when">최종 제출 이후</span><h3>15일 동안 72번 수정·배포</h3><p>새 기능을 더하고, 아이폰 실기기 푸시 알림 수신 확인과 보이스 채팅 연결 안정화도 마쳤습니다.</p></li>
+      <li class="now"><span class="when">지금</span><h3>동료 20명이 계속 사용</h3><p>과정을 마친 뒤에도 동료들이 모임 공간으로 쓰고 있습니다.</p></li>
+    </ol>
+
+    <h3 style="margin-top:44px">실사용에서 나온 문제와 고친 방법</h3>
+    <div class="rows" style="margin-top:14px">
+      <div class="card"><h3>알림이 오지 않음</h3><p style="margin:0">앱이 열려 있을 때만 오던 알림을, 앱을 닫아도 오는 푸시 알림 구조로 바꿨습니다.<br>아이폰은 홈 화면에 추가한 앱으로 받습니다.</p></div>
+      <div class="card"><h3>휴대폰 화면 잘림</h3><p style="margin:0">잘리던 화면과 깨지던 글자를 고치고, 게임에는 조이스틱과 버튼을 넣었습니다.</p></div>
+      <div class="card"><h3>사람이 늘면 끊기는 게임</h3><p style="margin:0">위치 신호 간격을 인원에 맞춰 조절하고, 끊기면 스스로 다시 연결하게 했습니다.<br>자세한 방법은 <a href="#network">네트워크</a> 부분에 정리했습니다.</p></div>
+    </div>
+
+    <h3 style="margin-top:44px">막혔던 문제와 원인</h3>
+    <div class="rows" style="margin-top:14px">
+      <div class="card"><h3>'연결 중'에서 멈춤</h3><p><b>증상</b> 이름이나 캐릭터를 바꾸면 광장이 '연결 중'에서 멈췄습니다.<br><b>원인</b> 같은 이름의 실시간 채널을 너무 빠르게 끊었다가 다시 붙였습니다.<br><b>해결</b> 이름이 바뀌어도 다시 연결하지 않고, 바뀐 값만 따로 들고 있게 했습니다.</p></div>
+      <div class="card"><h3>아이폰에 옛 화면</h3><p><b>증상</b> 고쳐서 배포했는데 아이폰 홈 화면 앱에는 예전 화면이 나왔습니다.<br><b>원인</b> 홈 화면 앱이 예전 화면을 붙잡고 있었습니다.<br><b>해결</b> 확인하기 전에 앱을 완전히 껐다 켜는 것을 확인 순서로 정했습니다.</p></div>
+      <div class="card"><h3>배포 실패</h3><p><b>증상</b> 코드를 올렸는데 자동 배포가 실패했습니다.<br><b>원인</b> 엄격한 타입 검사에서 '비어 있을 수 있는 값'을 그대로 넘겼습니다.<br><b>해결</b> 값을 확실하게 바꿔 넘기고, 배포 전에 빌드 검사를 먼저 돌리는 것을 규칙으로 정했습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="after">
+  <div class="wrap">
+    <span class="eyebrow">AFTER</span>
+    <h2>제출 뒤에 더한 기능에도 같은 원칙을 지켰습니다</h2>
+    <p class="lead">새 기능을 만들 때마다 '누가 볼 수 있고, 누가 고칠 수 있는지'를 서버 규칙으로 먼저 정했습니다.</p>
+    <div class="grid3 after" style="margin-top:22px">
+      <div class="card"><h3>단체 채팅</h3><p>같은 모임 친구를 골라 방을 만들고, 답장과 공감 이모지를 남깁니다.</p><span class="lock">채팅방 안에 있는 사람만 보기</span></div>
+      <div class="card"><h3>새 미니게임</h3><p>깃발 뺏기와 얼음 땅따먹기를 더하고, 인원 제한·비밀번호가 있는 게임 방을 만들 수 있게 했습니다.</p><span class="lock">초대받은 회원만 입장</span></div>
+      <div class="card"><h3>댓글과 대댓글</h3><p>방명록, 칭찬 쪽지, 약속에도 댓글과 답글을 달 수 있습니다.</p><span class="lock">그 모임 멤버만 보고 쓰기</span></div>
+      <div class="card"><h3>글 수정</h3><p>방명록, 칭찬 쪽지, 투표 질문과 댓글을 고칠 수 있습니다.</p><span class="lock">내가 쓴 글만, 방장도 남의 글은 못 고침</span></div>
+      <div class="card"><h3>사진 여러 장</h3><p>기록과 투표에 사진을 최대 10장까지 붙입니다.</p><span class="lock">비공개 저장소, 모임 멤버만 1시간짜리 주소로 보기</span></div>
+      <div class="card"><h3>개인 메시지 사진</h3><p>개인 메시지로 사진을 주고받습니다.</p><span class="lock">대화하는 두 사람만 보기</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="ai">
+  <div class="wrap">
+    <span class="eyebrow">AI × ME</span>
+    <h2>AI와 나는 이렇게 나눠 일했습니다</h2>
+    <div class="pair">
+      <div class="card ai">
+        <h3>AI에게 맡긴 일</h3>
+        <ul class="dots">
+          <li>코드 작성</li>
+          <li>SQL · 권한 정책 초안</li>
+          <li>로컬 보안 테스트</li>
+          <li>오류 원인 분석</li>
+        </ul>
+      </div>
+      <div class="card me">
+        <h3>제가 판단한 일</h3>
+        <ul class="dots">
+          <li>기능 기획 · 우선순위 · 디자인</li>
+          <li>친구 피드백 수집 · 아이폰 실기기 테스트</li>
+          <li>SQL 실행 · 배포 확인</li>
+          <li>게스트 · 익명 범위 같은 보안 정책 결정</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:44px">알고 있는 한계</h3>
+    <div class="rows" style="margin-top:14px">
+      <div class="card"><h3>눈싸움 명중 판정</h3><p style="margin:0">맞았는지는 각자의 기기에서 판정합니다.<br>서버가 다시 확인하지는 않습니다.</p></div>
+      <div class="card"><h3>보이스 연결</h3><p style="margin:0">중계 서버 없이 기기끼리 직접 연결합니다.<br>그래서 일부 휴대폰 데이터망에서는 연결이 안 될 수 있습니다.</p></div>
+      <div class="card"><h3>무료 요금제 한도</h3><p style="margin:0">실시간 기능은 무료 요금제 한도 안에서 돌아갑니다.<br>인원이 더 늘면 요금제를 다시 따져 봐야 합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p>앱: <a href="https://our-nook-five.vercel.app" target="_blank" rel="noopener">our-nook-five.vercel.app</a><br>초대코드가 없으면 '게스트로 둘러보기'로 광장에 들어올 수 있습니다.</p>
+    <p>근거 자료<br>· 최종 제출 보고서 (2026.10.19)<br>· 최종 발표 자료 「보안 설계」<br>· 소스 저장소 (비공개)</p>
+    <p>화면 속 친구 닉네임·사진·연락처와 모임 이름은 가렸습니다.</p>
+  </div>
+</footer>
+</body>
+</html>
